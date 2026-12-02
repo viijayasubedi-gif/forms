@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ne">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1c2b4a">
+<title>Training Attendance</title>
+<style>
+:root{--navy:#1c2b4a;--navy2:#2c4170;--sun:#e8a317;--sunink:#2a1d00;--bg:#f3f4f7;--card:#fff;--ink:#17203a;--mute:#5f6a85;--line:#d5d9e4;--red:#b3261e;--green:#17794a}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1526;--card:#18213a;--ink:#e8ecf7;--mute:#97a3c2;--line:#2c3858;--navy:#0b1122;--navy2:#aebbe0;--red:#ff8a80;--green:#6fd3a0}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Noto Sans Devanagari","Mangal","Segoe UI",system-ui,sans-serif;padding-bottom:84px}
+.top{background:var(--navy);color:#fff;padding:14px 18px;position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.top b{font-size:1.1rem}
+.top small{display:block;opacity:.75;font-size:.78rem}
+.pill{background:var(--sun);color:var(--sunink);border-radius:20px;padding:4px 14px;font-weight:700;white-space:nowrap}
+main{max-width:760px;margin:0 auto;padding:16px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+h2{margin:0 0 12px;font-size:1.1rem}
+label{display:block;font-weight:600;font-size:.92rem;margin:14px 0 6px}
+label:first-child{margin-top:0}
+input[type=text],input[type=number],input[type=tel]{width:100%;font:inherit;color:inherit;padding:13px 14px;border:2px solid var(--line);border-radius:10px;background:var(--card);min-height:50px}
+input:focus,button:focus-visible{outline:3px solid var(--sun);outline-offset:1px;border-color:var(--sun)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:26px;padding:10px 16px;font:inherit;min-height:46px;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--navy2);border-color:var(--navy2);color:#fff;font-weight:700}
+@media (prefers-color-scheme:dark){.chip[aria-pressed=true]{color:#0b1122}}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg .chip{border-radius:10px;text-align:center}
+.err{border-color:var(--red)!important}
+.e{color:var(--red);font-size:.82rem;min-height:1.1em;margin-top:3px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.btn{font:inherit;border:0;border-radius:12px;padding:14px 20px;min-height:52px;font-weight:700;cursor:pointer;background:var(--sun);color:var(--sunink);width:100%}
+.btn.ghost{background:transparent;border:2px solid var(--navy2);color:var(--navy2)}
+.btn.red{background:transparent;border:2px solid var(--red);color:var(--red)}
+.btns{display:grid;gap:10px;margin-top:14px}
+.say{min-height:1.4em;margin:6px 2px;font-weight:600;color:var(--green)}
+.say.bad{color:var(--red)}
+.person{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.av{flex:none;width:46px;height:46px;border-radius:50%;background:var(--navy2);color:#fff;display:grid;place-items:center;font-weight:700}
+@media (prefers-color-scheme:dark){.av{color:#0b1122}}
+.pi{flex:1;min-width:0}
+.pi b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pi span{display:block;font-size:.82rem;color:var(--mute)}
+.mini{font:inherit;font-size:.85rem;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer}
+.mini.r{color:var(--red);border-color:var(--red)}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.sum div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.sum b{display:block;font-size:1.4rem}
+.sum span{font-size:.8rem;color:var(--mute)}
+.empty{text-align:center;color:var(--mute);padding:30px 0}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);z-index:6;padding-bottom:env(safe-area-inset-bottom,0)}
+nav button{font:inherit;background:none;border:0;color:var(--mute);padding:12px 4px;min-height:64px;cursor:pointer;border-top:4px solid transparent}
+nav button[aria-selected=true]{color:var(--ink);font-weight:700;border-top-color:var(--sun)}
+dialog{border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);width:92%;max-width:620px}
+textarea{width:100%;min-height:150px;font:inherit;border:2px solid var(--line);border-radius:10px;background:var(--card);color:inherit;padding:10px}
+@media print{.top,nav,.btns,.mini,.page:not(#pg3){display:none!important}.page{display:block!important}body{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+<div class="top"><div><b>तालिम हाजिरी</b><small id="sub">Training attendance</small></div><div class="pill" id="pill">0</div></div>
+
+<main>
+  <section class="page on" id="pg1">
+    <div class="card">
+      <h2>Training details</h2>
+      <label for="tName">Training name</label><input type="text" id="tName">
+      <div class="row2">
+        <div><label for="tDate">Date (BS)</label><input type="tel" id="tDate" placeholder="2083/08/25" maxlength="10"><div class="e" id="e_tDate"></div></div>
+        <div><label for="tDuration">Days</label><input type="number" id="tDuration" min="1"></div>
+      </div>
+      <label for="tVenue">Venue</label><input type="text" id="tVenue">
+      <label for="tOrg">Organizer</label><input type="text" id="tOrg">
+      <label for="tCoordinator">Coordinator</label><input type="text" id="tCoordinator">
+      <label for="tpRP">Resource person</label><input type="text" id="tpRP">
+    </div>
+    <div class="btns"><button class="btn" id="goAdd">Add participants</button><button class="btn ghost" id="newT">Start a new training</button></div>
+  </section>
+
+  <section class="page" id="pg2">
+    <div class="card">
+      <h2 id="ptitle">New participant</h2>
+      <label for="pName">Name</label><input type="text" id="pName" autocomplete="off"><div class="e" id="e_pName"></div>
+      <label for="pAddress">Address / CFUG</label><input type="text" id="pAddress" autocomplete="off">
+      <label id="lSex">Sex</label>
+      <div class="seg" id="sexChips" role="group" aria-labelledby="lSex"></div><div class="e" id="e_pSex"></div>
+      <div class="row2">
+        <div><label for="pAge">Age</label><input type="number" id="pAge" min="1" max="120"><div class="e" id="e_pAge"></div></div>
+        <div><label for="pMobile">Mobile</label><input type="tel" id="pMobile" maxlength="10" placeholder="98XXXXXXXX"><div class="e" id="e_pMobile"></div></div>
+      </div>
+      <label id="lCaste">Caste / group</label>
+      <div class="chips" id="casteChips" role="group" aria-labelledby="lCaste"></div><div class="e" id="e_pCaste"></div>
+      <label id="lPos">Position</label>
+      <div class="chips" id="posChips" role="group" aria-labelledby="lPos"></div>
+      <input type="text" id="pPosition" placeholder="Other position" style="margin-top:8px">
+      <label for="pNID">National ID</label><input type="text" id="pNID" autocomplete="off">
+    </div>
+    <div class="say" id="say" role="status" aria-live="polite"></div>
+    <div class="btns"><button class="btn" id="save">Save participant</button><button class="btn ghost" id="cancel" hidden>Cancel edit</button></div>
+  </section>
+
+  <section class="page" id="pg3">
+    <div class="sum"><div><b id="sTot">0</b><span>Total</span></div><div><b id="sF">0</b><span>Women</span></div><div><b id="sM">0</b><span>Men</span></div></div>
+    <div id="list"></div>
+    <div class="btns">
+      <button class="btn" id="csv">Export CSV</button>
+      <button class="btn ghost" id="imp">Paste from Excel</button>
+      <button class="btn ghost" id="prt">Print</button>
+      <button class="btn red" id="clr">Delete all participants</button>
+    </div>
+  </section>
+</main>
+
+<nav role="tablist">
+  <button role="tab" data-p="1" aria-selected="true">Training</button>
+  <button role="tab" data-p="2" aria-selected="false">Add</button>
+  <button role="tab" data-p="3" aria-selected="false" id="tabList">List</button>
+</nav>
+
+<dialog id="dlg"><form method="dialog">
+  <h2>Paste rows from Excel</h2>
+  <p style="font-size:.85rem;color:var(--mute)">Columns: tName, tDate, tDuration, tVenue, tOrg, tCoordinator, tpRP, pName, pAddress, pSex, pAge, pCaste, pMobile, pPosition, pNID. A header row is skipped.</p>
+  <textarea id="paste"></textarea>
+  <div class="btns"><button type="button" class="btn" id="doImp">Import</button><button class="btn ghost" value="x">Close</button></div>
+</form></dialog>
+
+<script>
+(function(){
+var KEY="trainingAttendance.v1";
+var SF=["tName","tDate","tDuration","tVenue","tOrg","tCoordinator","tpRP"];
+var PF=["pName","pAddress","pSex","pAge","pCaste","pMobile","pPosition","pNID"];
+var SEX=["F,महिला","M,पुरुष","O,अन्य"];
+var CASTE=["BCT, बाहुन/क्षेत्री","DLT,दलित","MAD,मधेसी","AJT, आदिबासी/जनजाती","GPB, गिरी पुरी भारती","OTH,अन्य"];
+var POS=["अध्यक्ष","उपाध्यक्ष","सचिव","सह-सचिव","कोषाअध्यक्ष","सदस्य","प्रमुख","उप-प्रमुख"];
+var st={session:{},rows:[]},edit=-1,sex="",caste="";
+var $=function(i){return document.getElementById(i)};
+function esc(t){return String(t==null?"":t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function load(){try{var s=localStorage.getItem(KEY);if(s){var o=JSON.parse(s);st.session=o.session||{};st.rows=o.rows||[]}}catch(e){}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st));return true}catch(e){say("Could not save on this device. Export CSV now.",1);return false}}
+function say(t,b){var s=$("say");s.textContent=t;s.className="say"+(b?" bad":"")}
+function show(n){
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="pg"+n)});
+  document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-selected",b.dataset.p==String(n))});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p)})});
+$("goAdd").addEventListener("click",function(){show(2);$("pName").focus()});
+
+SF.forEach(function(f){$(f).addEventListener("input",function(){st.session[f]=$(f).value.trim();save();head()})});
+function writeS(){SF.forEach(function(f){$(f).value=st.session[f]||""});head()}
+function head(){$("sub").textContent=st.session.tName||"Training attendance"}
+
+function chips(box,items,get,set,cls){
+  var h="";items.forEach(function(v){h+='<button type="button" class="chip" data-v="'+esc(v)+'" aria-pressed="'+(get()===v)+'">'+esc(v)+'</button>'});
+  box.innerHTML=h;
+  box.querySelectorAll(".chip").forEach(function(b){b.addEventListener("click",function(){set(get()===b.dataset.v&&box.id==="posChips"?"":b.dataset.v);drawChips()})});
+}
+function drawChips(){
+  chips($("sexChips"),SEX,function(){return sex},function(v){sex=v});
+  chips($("casteChips"),CASTE,function(){return caste},function(v){caste=v});
+  chips($("posChips"),POS,function(){return $("pPosition").value},function(v){$("pPosition").value=v});
+}
+$("pPosition").addEventListener("input",drawChips);
+
+function clr(){document.querySelectorAll(".e").forEach(function(e){e.textContent=""});document.querySelectorAll(".err").forEach(function(e){e.classList.remove("err")})}
+function bad(id,t){var i=$(id);if(i)i.classList.add("err");var e=$("e_"+id);if(e)e.textContent=t}
+function valid(r){
+  clr();var ok=true;
+  if(!r.pName){bad("pName","Enter the name.");ok=false}
+  if(!r.pSex){$("e_pSex").textContent="Choose sex.";ok=false}
+  if(r.pAge&&(+r.pAge<1||+r.pAge>120)){bad("pAge","Age must be 1 to 120.");ok=false}
+  if(!r.pCaste){$("e_pCaste").textContent="Choose caste / group.";ok=false}
+  if(r.pMobile&&!/^9[78]\d{8}$/.test(r.pMobile)){bad("pMobile","10 digits, starting 97 or 98.");ok=false}
+  var d=st.session.tDate;
+  if(d&&!/^20\d\d\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[0-2])$/.test(d)){bad("tDate","Use YYYY/MM/DD, like 2083/08/25.");ok=false;show(1)}
+  return ok;
+}
+function reset(){
+  edit=-1;sex="";caste="";PF.forEach(function(f){$(f).value=""});clr();drawChips();
+  $("ptitle").textContent="New participant";$("save").textContent="Save participant";$("cancel").hidden=true;
+}
+$("save").addEventListener("click",function(){
+  var r={};PF.forEach(function(f){r[f]=$(f).value.trim()});r.pSex=sex;r.pCaste=caste;
+  if(!valid(r)){say("Fix the marked fields.",1);return}
+  var dup=st.rows.some(function(x,i){return i!==edit&&r.pMobile&&x.pMobile===r.pMobile&&x.pName!==r.pName});
+  if(dup&&!confirm("Another participant uses this mobile number. Save anyway?"))return;
+  if(edit>=0){st.rows[edit]=r;say("Participant updated.")}else{st.rows.push(r);say("Saved. Total: "+st.rows.length+".")}
+  if(save()){var wasEdit=edit>=0;reset();render();if(wasEdit){show(3);say("")}else{window.scrollTo(0,0);$("pName").focus()}}
+});
+$("cancel").addEventListener("click",function(){reset();say("");show(3)});
+
+function render(){
+  var h="",f=0,m=0;
+  st.rows.forEach(function(r,i){
+    if(r.pSex.charAt(0)==="F")f++;else if(r.pSex.charAt(0)==="M")m++;
+    var ini=(r.pName||"?").trim().charAt(0).toUpperCase();
+    h+='<div class="person"><div class="av" aria-hidden="true">'+esc(ini)+'</div><div class="pi"><b>'+esc(r.pName)+'</b><span>'+esc([r.pPosition,r.pAddress,r.pMobile].filter(Boolean).join(" | "))+'</span><span>'+esc([r.pSex,r.pAge,r.pCaste].filter(Boolean).join(" | "))+'</span></div><div style="display:grid;gap:6px"><button class="mini" data-e="'+i+'">Edit</button><button class="mini r" data-d="'+i+'">Delete</button></div></div>';
+  });
+  $("list").innerHTML=h||'<div class="empty">No participants yet. Use the Add tab.</div>';
+  $("pill").textContent=st.rows.length;$("sTot").textContent=st.rows.length;$("sF").textContent=f;$("sM").textContent=m;
+  $("tabList").textContent="List ("+st.rows.length+")";
+}
+$("list").addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.e!==undefined){
+    var i=+t.dataset.e,r=st.rows[i];edit=i;
+    PF.forEach(function(f){$(f).value=r[f]||""});sex=r.pSex;caste=r.pCaste;drawChips();
+    $("ptitle").textContent="Edit participant "+(i+1);$("save").textContent="Update participant";$("cancel").hidden=false;show(2);
+  }else if(t.dataset.d!==undefined){
+    var j=+t.dataset.d;if(confirm("Delete "+st.rows[j].pName+"?")){st.rows.splice(j,1);if(save()){reset();render()}}
+  }
+});
+
+$("newT").addEventListener("click",function(){
+  if(st.rows.length&&!confirm("Start a new training? Export CSV first. This clears all participants and details."))return;
+  st={session:{},rows:[]};save();writeS();reset();render();
+});
+$("clr").addEventListener("click",function(){if(st.rows.length&&confirm("Delete all "+st.rows.length+" participants? Export CSV first.")){st.rows=[];save();reset();render()}});
+
+function cell(v){v=String(v==null?"":v);return /[",\n\r]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}
+$("csv").addEventListener("click",function(){
+  if(!st.rows.length){alert("Nothing to export yet.");return}
+  var L=[SF.concat(PF).join(",")];
+  st.rows.forEach(function(r){L.push(SF.map(function(f){return cell(st.session[f])}).concat(PF.map(function(f){return cell(r[f])})).join(","))});
+  var b=new Blob(["\uFEFF"+L.join("\r\n")],{type:"text/csv;charset=utf-8"});
+  var n="Trng_"+((st.session.tDate||"").replace(/[^0-9\/]/g,"").replace(/\//g,"-")||"nodate")+".csv";
+  var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=n;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href)},1000);
+});
+$("prt").addEventListener("click",function(){show(3);window.print()});
+$("imp").addEventListener("click",function(){$("paste").value="";$("dlg").showModal()});
+$("doImp").addEventListener("click",function(){
+  var tx=$("paste").value.replace(/\r/g,"").trim();if(!tx)return;
+  var n=0,first=true;
+  tx.split("\n").forEach(function(l){
+    var c=l.split("\t");if(c.length<15)return;
+    if(first){first=false;if(c[0].trim()==="tName")return}
+    if(!SF.some(function(k){return st.session[k]})){SF.forEach(function(f,i){st.session[f]=c[i].trim()});writeS()}
+    var r={};PF.forEach(function(f,i){r[f]=c[7+i].trim()});st.rows.push(r);n++;
+  });
+  save();render();$("dlg").close();alert(n+" rows imported.");
+});
+
+load();writeS();drawChips();render();
+if(navigator.storage&&navigator.storage.persist){navigator.storage.persist().catch(function(){})}
+// Icon and install manifest generated inside this one file
+try{
+  var cv=document.createElement("canvas");cv.width=cv.height=192;var x=cv.getContext("2d");
+  x.fillStyle="#1c2b4a";x.fillRect(0,0,192,192);x.fillStyle="#e8a317";x.beginPath();x.arc(96,96,56,0,7);x.fill();
+  x.fillStyle="#1c2b4a";x.font="bold 70px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText("T",96,100);
+  var ic=cv.toDataURL("image/png");
+  [["icon",""],["apple-touch-icon",""]].forEach(function(a){var l=document.createElement("link");l.rel=a[0];l.href=ic;document.head.appendChild(l)});
+  var mf={name:"Training Attendance",short_name:"Attendance",start_url:location.href.split("#")[0],display:"standalone",background_color:"#1c2b4a",theme_color:"#1c2b4a",icons:[{src:ic,sizes:"192x192",type:"image/png"}]};
+  var ml=document.createElement("link");ml.rel="manifest";ml.href=URL.createObjectURL(new Blob([JSON.stringify(mf)],{type:"application/manifest+json"}));document.head.appendChild(ml);
+}catch(e){}
+})();
+</script>
+</body>
+</html>

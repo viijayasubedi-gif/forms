@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#8a3b12">
+<title>Human-Wildlife Conflict Data Entry</title>
+<style>
+:root { --primary: #8a3b12; --bg: #f8f3ee; }
+body { font-family: 'Segoe UI', sans-serif; background: var(--bg); margin: 0; padding: 5px 15px 15px; display: flex; flex-direction: column; align-items: center; }
+.container { background: #fff; max-width: 480px; width: 100%; padding: 8px 15px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,.3); border-top: 5px solid var(--primary); box-sizing: border-box; }
+h2 { color: var(--primary); margin: 0 0 2px; text-align: center; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+h2 svg { width: 32px; height: 32px; flex: none; }
+h2 span { min-width: 0; }
+.form-group { margin-bottom: 4px; display: flex; align-items: center; gap: 4px; }
+label { font-weight: 600; color: #333; font-size: 12px; white-space: nowrap; width: 95px; }
+label.req::after { content: " *"; color: #c00; }
+input, select, textarea { flex: 1; min-width: 0; padding: 3px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 13px; font-family: inherit; }
+input, select { height: 28px; }
+textarea { height: 44px; resize: none; }
+.mini { width: auto; flex: none; padding: 3px 10px; font-size: 12px; font-weight: bold; background: #0078d4; color: #fff; border: none; border-radius: 4px; cursor: pointer; height: 28px; }
+.btn { display: block; width: 100%; padding: 8px; font-size: 12px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; margin-top: 6px; text-transform: uppercase; }
+.btn-save { background: var(--primary); color: #fff; }
+.btn-export { background: #0078d4; color: #fff; }
+.btn-undo { background: #e0e0e0; color: #333; }
+.counter { text-align: center; font-weight: bold; color: #7a3e00; background: #ffcc80; padding: 4px; border-radius: 4px; font-size: 11px; margin-bottom: 4px; }
+.preview { width: 100%; height: 60px; margin-top: 5px; font-family: monospace; font-size: 10px; padding: 5px; border: 1px solid #ccc; background: #fafafa; box-sizing: border-box; resize: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sal tree and tiger"><g transform="translate(7 0) scale(.78)"><g style="fill:#8a3b12"><circle cx="32" cy="20" r="13"/><circle cx="20" cy="27" r="9"/><circle cx="44" cy="27" r="9"/><circle cx="25" cy="12" r="8"/><circle cx="39" cy="12" r="8"/><circle cx="32" cy="31" r="10"/><path d="M29 36h6l1.5 20 3.5 6H24l3.5-6z"/></g><g style="fill:#ffffff;opacity:.3"><path transform="translate(20 19) rotate(-35)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(28 13) rotate(-15)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(36 22) rotate(25)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(15 31) rotate(10)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(40 33) rotate(-20)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(26 28) rotate(40)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/></g></g><path d="M49 51C56 52 58 57 55 61" style="fill:none;stroke:#8a3b12;stroke-width:3.2;stroke-linecap:round"/><g style="fill:#8a3b12;stroke:#ffffff;stroke-width:1.2;stroke-linejoin:round"><rect x="18" y="53" width="5.5" height="9" rx="2.2"/><rect x="25" y="54" width="5.5" height="8" rx="2.2"/><rect x="38" y="54" width="5.5" height="8" rx="2.2"/><rect x="45" y="53" width="5.5" height="9" rx="2.2"/><ellipse cx="33" cy="50" rx="17.5" ry="7.5"/><circle cx="7.5" cy="43" r="2.8"/><circle cx="18.5" cy="43" r="2.8"/><path d="M5 52L2.5 56.5 8 57z"/><path d="M21 52L23.5 56.5 18 57z"/><ellipse cx="13" cy="50" rx="8.5" ry="7.5"/></g><g style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round"><path d="M25 43.5L26.5 51"/><path d="M31 43L32.5 54"/><path d="M37 43.2L38.5 53"/><path d="M43 44L44 51.5"/><path d="M48 46L48.5 50.5"/><path d="M13 43.5L13 46.5"/><path d="M9.5 44.3L10.5 46.7"/><path d="M16.5 44.3L15.5 46.7"/><path d="M6 51.5L8 52.5"/><path d="M20 51.5L18 52.5"/></g><g style="fill:#ffffff"><circle cx="9.7" cy="49.2" r="1.2"/><circle cx="16.3" cy="49.2" r="1.2"/><path d="M11.6 52.6h2.8L13 54.4z"/></g></svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Elephant"><path d="M57 30C61 33 61 40 58 45" fill="none" stroke="#5f6a72" stroke-width="2.2" stroke-linecap="round"/><g fill="#79848d"><rect x="22" y="40" width="7.5" height="19" rx="3"/><rect x="31" y="40" width="7.5" height="19" rx="3"/><rect x="41" y="40" width="7.5" height="19" rx="3"/><rect x="49.5" y="40" width="7.5" height="19" rx="3"/><path d="M22 30C22 20 32 16 42 17C52 18 59 24 58 34C57 43 52 46 44 46L28 46C24 46 22 40 22 30Z"/><circle cx="20" cy="29" r="12"/><path d="M10.5 34C4.5 38 4.5 49 9.5 56" fill="none" stroke="#79848d" stroke-width="7" stroke-linecap="round"/></g><ellipse cx="27.5" cy="30" rx="8.5" ry="12" fill="#5f6a72"/><path d="M13.5 43C10.5 47 12 52 17 53" fill="none" stroke="#c9b377" stroke-width="4.2" stroke-linecap="round"/><path d="M13.5 43C10.5 47 12 52 17 53" fill="none" stroke="#f3e7c9" stroke-width="2.4" stroke-linecap="round"/><circle cx="15.5" cy="25.5" r="1.6" fill="#1c1c1c"/></svg><span>Human-Wildlife Conflict Data Entry</span></h2>
+  <div id="counter" class="counter">Total Records: 0</div>
+  <form onsubmit="return false;"><div id="fields"></div></form>
+  <button type="button" class="btn btn-save" id="saveBtn">💾 Save Record</button>
+  <label style="margin-top:6px;display:block;width:auto;">Current Batch Preview:</label>
+  <textarea id="preview" class="preview" readonly placeholder="No data saved in this batch yet."></textarea>
+  <button type="button" class="btn btn-undo" id="undoBtn">↩ Delete last record</button>
+  <button type="button" class="btn btn-export" id="exportBtn">📤 Export all-CSV</button>
+</div>
+
+<script>
+// ================= CONFIGURATION (edit lists here) =================
+// offRes: field is disabled and saved empty when Work Type = Wildlife rescue
+// rlabel / rph: caption / hint shown when Work Type = Wildlife rescue (label / ph are used for HWC)
+// codes: [[display text, stored code], ...] on a list field - shows text, saves only the code
+// type: text | number | tel | area | select | list (text + suggestions) | gps | time
+// req: must be filled | carry: value kept for the next record | cid: fixed format LLL-LDD-YYYY/MM/DD
+var FIELDS = [
+  { id: "WorkType", label: "Work Type", type: "select", req: true, carry: true,
+    codes: [["Human wildlife conflict (HWC)","HWC"],["Wildlife rescue (RES)","RES"]] },
+  { id: "CID", label: "CID", rlabel: "RID", type: "cid", req: true, ph: "e.g., BAK-M01-2083/08/20", rph: "e.g., BAK-R01-2083/08/17" },
+  { id: "Animal", label: "Animal", type: "list", req: true, ph: "Type or select",
+    opts: ["Tiger","Leopard","Elephant","Rhino","Bear","Wild boar","Monkey","Wolf","Jackal","Snow leopard","Porcupine","Crocodile","Snake","Nilgai","Deer","Other"] },
+  { id: "Interation", label: "Interaction", type: "list", req: true, ph: "Type or select",
+    codes: [["वन्यजन्तुको उद्दार (Res)","Res"],["वन्यजन्तुको मृत्यु (N) (Ndw)","Ndw"],["वन्यजन्तु घाईते (H) (Iwa)","Iwa"],["वन्यजन्तुको मृत्यु (H) (Dwa)","Dwa"],["अन्न भण्डार नोक्सान (Fsd)","Fsd"],["घरगोठ नोक्सान (Hsd)","Hsd"],["पशुबस्तु मारेको (Kda)","Kda"],["बाली नोक्सान (Crd)","Crd"],["मानिस गम्भिर घाईते (Sih)","Sih"],["मानिस सामान्य घाईते (Mih)","Mih"],["मानिसको मृत्यु (Doh)","Doh"]] },
+  { id: "VicN", label: "Victim Name", rlabel: "Rescue Place Name", type: "text" },
+  { id: "VicSex", label: "Victim Sex", rlabel: "Animal Sex", type: "select",
+    codes: [["महिला (F)","F"],["पुरुष (M)","M"],["पोथी (F)","F"],["भाले (M)","M"],["नछुट्टेको (N)","N"],["अन्य (O)","O"]] },
+  { id: "VicAge", label: "Victim Age", rlabel: "Animal Age", type: "list", ph: "Type age or select",
+    codes: [["बयस्क (A)","A"],["बच्चा (I)","I"]] },
+  { id: "VicAdres", label: "Victim Address", rlabel: "Rescue Place XY", type: "gps", ph: "Type address or tap 📍" },
+  { id: "Qty", label: "Qty", rlabel: "No. of Animals", type: "number", step: "any" },
+  { id: "LossValue", label: "Loss Value", rlabel: "Involved HR", type: "number", step: "any" },
+  { id: "Situation", label: "Situation", rlabel: "Rescue Details", type: "area" },
+  { id: "PlaceN", label: "Place Name", rlabel: "Released Place Name", type: "text" },
+  { id: "PlaceXY", label: "Place XY", rlabel: "Released Place XY", type: "gps", ph: "Type or tap 📍" },
+  { id: "iDate", label: "Incident Date", rlabel: "Transport Means", type: "text", req: true, ph: "e.g., 2083/07/16 or 2026-11-03", rph: "0101" },
+  { id: "iTime", label: "Incident Time", rlabel: "Rescue Time", type: "time", ph: "HH:MM  (🕒 = now)" },
+  { id: "Appear", label: "Witness", type: "text" },
+  { id: "Vmobile", label: "Victim Mobile", rlabel: "Informer Mobile", type: "tel" },
+  { id: "rDecision", label: "Relief Decision", type: "list", ph: "Type or select", opts: ["Yes","No","Pending"] },
+  { id: "rDeciAmt", label: "Relief Amount", rlabel: "Rescue Hours", type: "number", step: "any" },
+  { id: "vCaste", label: "Victim Caste", offRes: true, type: "list", ph: "Type or select",
+    codes: [["बाहुन/क्षेत्री (BCT)","BCT"],["दलित (DLT)","DLT"],["मधेसी (MAD)","MAD"],["आदिबासी/जनजाती (AJT)","AJT"],["गिरी पुरी भारती (GPB)","GPB"],["मुस्लिम (MSL)","MSL"],["अन्य (OTH)","OTH"]] },
+  { id: "dCat", label: "Damage Cat.", offRes: true, type: "text" },
+  { id: "District", label: "District", type: "text", req: true, carry: true, caps: 3, ph: "3 letters e.g., BAK" }
+];
+var HEADERS = FIELDS.map(function (f) { return f.id; });
+var KEY_DATA = 'hwc_batch_data', KEY_CTX = 'hwc_context', KEY_DRAFT = 'hwc_draft';
+
+// ================= STATE =================
+var records = [];
+try { records = JSON.parse(localStorage.getItem(KEY_DATA) || '[]') || []; } catch (e) { records = []; }
+
+function el(id) { return document.getElementById(id); }
+function pad(n) { return String(n).padStart(2, '0'); }
+function nowStamp(d) { return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + pad(d.getHours()) + pad(d.getMinutes()) + pad(d.getSeconds()); }
+
+// ================= BUILD FORM =================
+function buildForm() {
+  var wrap = el('fields');
+  FIELDS.forEach(function (f) {
+    var g = document.createElement('div'); g.className = 'form-group';
+    var lab = document.createElement('label'); lab.htmlFor = f.id; lab.textContent = f.label; f.lab = lab;
+    if (f.req) lab.className = 'req';
+    g.appendChild(lab);
+    var inp;
+    if (f.type === 'select') {
+      inp = document.createElement('select');
+      var o0 = document.createElement('option'); o0.value = ''; o0.textContent = '-- Select --'; inp.appendChild(o0);
+      if (f.codes) f.codes.forEach(function (c) { var o = document.createElement('option'); o.value = c[1]; o.textContent = c[0]; inp.appendChild(o); });
+      else f.opts.forEach(function (v) { var o = document.createElement('option'); o.value = v; o.textContent = v; inp.appendChild(o); });
+    } else if (f.type === 'area') {
+      inp = document.createElement('textarea');
+    } else {
+      inp = document.createElement('input');
+      inp.type = (f.type === 'number' || f.type === 'tel') ? f.type : 'text';
+      if (f.type === 'number') inp.step = f.step || '1';
+      if (f.type === 'list') {
+        inp.setAttribute('list', f.id + '_list'); inp.autocomplete = 'off';
+        var dl = document.createElement('datalist'); dl.id = f.id + '_list';
+        (f.codes ? f.codes.map(function (c) { return c[0]; }) : f.opts).forEach(function (v) { var o = document.createElement('option'); o.value = v; dl.appendChild(o); });
+        g.appendChild(dl);
+      }
+    }
+    inp.id = f.id;
+    if (f.ph) inp.placeholder = f.ph;
+    if (f.type === 'cid') setupCid(inp);
+    if (f.caps) setupCaps(inp, f.caps);
+    g.appendChild(inp);
+    if (f.type === 'gps' || f.type === 'time') {
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'mini';
+      b.textContent = f.type === 'gps' ? '📍' : '🕒';
+      b.onclick = f.type === 'gps' ? (function (id, btn) { return function () { captureGPS(btn, id); }; })(f.id, b) : fillNow;
+      g.appendChild(b);
+    }
+    wrap.appendChild(g);
+  });
+}
+
+// ---- captions follow the selected Work Type
+function capt(f) { return (el('WorkType').value === 'RES' && f.rlabel) ? f.rlabel : f.label; }
+function applyWorkType() {
+  var res = el('WorkType').value === 'RES';
+  FIELDS.forEach(function (f) {
+    if (f.lab) f.lab.textContent = capt(f);
+    if (f.rph) el(f.id).placeholder = res ? f.rph : (f.ph || '');
+    if (f.offRes) {
+      var off = res; el(f.id).disabled = off;
+      if (off) el(f.id).value = '';
+      if (f.lab) f.lab.parentNode.style.opacity = off ? '0.45' : '';
+    }
+  });
+}
+
+function fillNow() {
+  var d = new Date();
+  el('iTime').value = pad(d.getHours()) + ':' + pad(d.getMinutes());
+  if (!el('iDate').value) el('iDate').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+  saveDraft();
+}
+
+function captureGPS(btn, targetId) {
+  targetId = targetId || 'PlaceXY';
+  if (!navigator.geolocation) { alert('⚠️ GPS is not supported on this device/browser.'); return; }
+  var old = btn.textContent; btn.disabled = true; btn.textContent = '⏳';
+  navigator.geolocation.getCurrentPosition(function (p) {
+    el(targetId).value = p.coords.latitude.toFixed(6) + ', ' + p.coords.longitude.toFixed(6);
+    saveDraft();
+    btn.disabled = false; btn.textContent = old;
+  }, function (err) {
+    alert('⚠️ Could not get GPS location: ' + err.message + '\n\nMake sure location access is allowed for this app.');
+    btn.disabled = false; btn.textContent = old;
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+}
+
+// ================= HELPERS =================
+// ---- CID format: three capital letters - one capital letter + two digits - Nepali date  e.g. BAK-M01-2083/08/20
+var CID_PAT = 'LLL-LDD-DDDD/DD/DD';
+var CID_RE_R = /^[A-Z]{3}-R\d{2}-\d{4}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[0-2])$/;  // rescue: the letter must be R
+var CID_RE_H = /^[A-Z]{3}-[A-QS-Z]\d{2}-\d{4}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[0-2])$/;  // HWC: any letter except R
+var CID_RE = /^[A-Z]{3}-[A-Z]\d{2}-\d{4}\/(0[1-9]|1[0-2])\/(0[1-9]|[12]\d|3[0-2])$/;
+function cidAscii(v) { return String(v).replace(/[\u0966-\u096F]/g, function (c) { return String(c.charCodeAt(0) - 0x0966); }); }
+function cidIsLit(c) { return c === '-' || c === '/'; }
+function cidFormat(raw, addTrail) {
+  var s = cidAscii(raw).toUpperCase().replace(/[^A-Z0-9]/g, ''), out = '', si = 0, pi = 0;
+  while (pi < CID_PAT.length) {
+    var p = CID_PAT.charAt(pi);
+    if (cidIsLit(p)) { out += p; pi++; continue; }
+    var re = p === 'L' ? /[A-Z]/ : /[0-9]/;
+    while (si < s.length && !re.test(s.charAt(si))) si++;
+    if (si >= s.length) break;
+    out += s.charAt(si++); pi++;
+  }
+  out = out.replace(/[-\/]+$/, '');
+  if (addTrail && out.length > 0 && out.length < CID_PAT.length && cidIsLit(CID_PAT.charAt(out.length))) out += CID_PAT.charAt(out.length);
+  return out;
+}
+function setupCid(inp) {
+  inp.maxLength = CID_PAT.length;
+  inp.autocapitalize = 'characters'; inp.autocomplete = 'off'; inp.spellcheck = false;
+  inp.addEventListener('input', function (e) {
+    var del = e.inputType && e.inputType.indexOf('delete') === 0;
+    var caret = inp.selectionStart, v = inp.value;
+    var n = cidAscii(v.slice(0, caret)).replace(/[^A-Za-z0-9]/g, '').length;
+    var out = cidFormat(v, !del);
+    inp.value = out;
+    var pos = out.length, cnt = 0;
+    if (n < out.replace(/[^A-Z0-9]/g, '').length) {
+      for (pos = 0; pos < out.length && cnt < n; pos++) if (!cidIsLit(out.charAt(pos))) cnt++;
+    }
+    try { inp.setSelectionRange(pos, pos); } catch (err) {}
+  });
+}
+
+// ---- capital letters only, limited to n characters (e.g. District = 3)
+function capsClean(v, n) { return String(v).toUpperCase().replace(/[^A-Z]/g, '').slice(0, n); }
+function setupCaps(inp, n) {
+  inp.maxLength = n; inp.autocapitalize = 'characters'; inp.autocomplete = 'off'; inp.spellcheck = false;
+  inp.addEventListener('input', function () { var v = capsClean(inp.value, n); if (v !== inp.value) inp.value = v; });
+}
+
+// ---- draft: the half-filled record is kept automatically and restored after closing/reopening
+function saveDraft() {
+  try {
+    var d = {};
+    FIELDS.forEach(function (f) { d[f.id] = el(f.id).value; });
+    localStorage.setItem(KEY_DRAFT, JSON.stringify(d));
+  } catch (e) {}
+}
+function restoreDraft() {
+  try {
+    var d = JSON.parse(localStorage.getItem(KEY_DRAFT) || '{}');
+    FIELDS.forEach(function (f) { if (d[f.id] !== undefined && el(f.id)) el(f.id).value = d[f.id]; });
+  } catch (e) {}
+}
+
+function saveContext() {
+  try {
+    var c = {};
+    FIELDS.forEach(function (f) { if (f.carry) c[f.id] = el(f.id).value; });
+    localStorage.setItem(KEY_CTX, JSON.stringify(c));
+  } catch (e) {}
+}
+function restoreContext() {
+  try {
+    var c = JSON.parse(localStorage.getItem(KEY_CTX) || '{}');
+    Object.keys(c).forEach(function (id) {
+      if (el(id) && !el(id).value) { var f = FIELDS.filter(function (x) { return x.id === id; })[0]; el(id).value = (f && f.caps) ? capsClean(c[id], f.caps) : c[id]; }
+    });
+  } catch (e) {}
+}
+function persist() {
+  try { localStorage.setItem(KEY_DATA, JSON.stringify(records)); return true; }
+  catch (e) { alert('⚠️ Could not save to browser storage! Export your data now.'); return false; }
+}
+function refresh() {
+  el('counter').innerHTML = 'Total Records: ' + records.length;
+  var lines = records.map(function (r) { return r.CID + ' | ' + r.Animal + ' | ' + r.Interation + ' | ' + (r.VicN || '-'); });
+  var box = el('preview'); box.value = lines.join('\n'); box.scrollTop = box.scrollHeight;
+}
+// text shown -> code stored (also accepts a typed code like "bct"); any other typed value is kept as typed
+function toCode(f, v) {
+  v = String(v).trim(); if (!v) return '';
+  for (var i = 0; i < f.codes.length; i++) {
+    if (v === f.codes[i][0] || v.toUpperCase() === f.codes[i][1].toUpperCase()) return f.codes[i][1];
+  }
+  return v;
+}
+function csvEscape(v) { return '"' + String(v === undefined || v === null ? '' : v).replace(/"/g, '""') + '"'; }
+
+// ================= SAVE =================
+el('saveBtn').onclick = function () {
+  for (var i = 0; i < FIELDS.length; i++) {
+    var f = FIELDS[i];
+    if (f.req && !el(f.id).value.trim()) {
+      alert('⚠️ Please enter the ' + capt(f) + ' field!'); el(f.id).focus(); return;
+    }
+    if (f.caps && el(f.id).value.trim() && el(f.id).value.trim().length !== f.caps) {
+      alert('⚠️ ' + capt(f) + ' must be exactly ' + f.caps + ' letters (e.g., BAK)'); el(f.id).focus(); return;
+    }
+    if (f.type === 'cid' && el('WorkType').value === 'RES' && !CID_RE_R.test(el(f.id).value.trim())) {
+      alert('⚠️ RID must look like BAK-R01-2083/08/17\n(3 capital letters - letter R + 2 digits - Nepali date YYYY/MM/DD)'); el(f.id).focus(); return;
+    }
+    if (f.type === 'cid' && !CID_RE.test(el(f.id).value.trim())) {
+      alert('⚠️ CID must look like BAK-M01-2083/08/20\n(3 capital letters - 1 capital letter + 2 digits - Nepali date YYYY/MM/DD)'); el(f.id).focus(); return;
+    }
+    if (f.type === 'cid' && el('WorkType').value === 'HWC' && !CID_RE_H.test(el(f.id).value.trim())) {
+      alert('⚠️ The letter R is only for rescue (RID).\nFor HWC use another letter, e.g. BAK-M01-2083/08/20'); el(f.id).focus(); return;
+    }
+  }
+  var rec = {};
+  FIELDS.forEach(function (f) { rec[f.id] = f.codes ? toCode(f, el(f.id).value) : el(f.id).value.trim(); });
+  records.push(rec);
+  if (!persist()) { /* kept in memory; user was warned */ }
+
+  saveContext();
+
+  FIELDS.forEach(function (f) { if (!f.carry) el(f.id).value = ''; });
+  saveDraft();
+  refresh();
+  el('CID').focus();
+};
+
+// ================= UNDO LAST =================
+el('undoBtn').onclick = function () {
+  if (!records.length) { alert('⚠️ No records to delete.'); return; }
+  var last = records[records.length - 1];
+  if (!confirm('Delete the last record?\n\nCID ' + last.CID + ' | ' + last.Animal + ' | ' + last.Interation)) return;
+  records.pop();
+  persist();
+  refresh();
+};
+
+// ================= EXPORT =================
+el('exportBtn').onclick = function () {
+  if (!records.length) { alert('⚠️ No records found to export!'); return; }
+  var dist = (el('District').value || records[records.length - 1].District || 'hwc').toLowerCase().replace(/[^a-z0-9]/g, '') || 'hwc';
+  var name = 'HWC_' + dist + '_' + nowStamp(new Date()) + '.csv';
+  var csv = HEADERS.map(csvEscape).join(',') + '\r\n' +
+    records.map(function (r) { return HEADERS.map(function (h) { return csvEscape(r[h]); }).join(','); }).join('\r\n');
+  var blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a'); a.href = url; a.download = name;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+
+  setTimeout(function () {
+    var ok = confirm('📥 File: ' + name + '\n\nCheck your Downloads folder / notification.\n\nOK = the file downloaded fine, CLEAR the records from this app.\nCancel = KEEP the records (use this if the download failed).');
+    if (!ok) { alert('Records kept. You can export again.'); return; }
+    records = [];
+    try { localStorage.removeItem(KEY_DATA); } catch (e) {}
+    refresh();
+    alert('🧹 Batch cleared. Ready for the next batch.');
+  }, 1500);
+};
+
+// ================= START =================
+buildForm();
+restoreDraft();
+restoreContext();
+applyWorkType();
+el('WorkType').addEventListener('change', applyWorkType);
+el('fields').addEventListener('input', saveDraft);
+el('fields').addEventListener('change', saveDraft);
+window.addEventListener('pagehide', saveDraft);
+refresh();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function (e) { console.error('SW failed', e); });
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+</script>
+<script>
+// Home-screen / tab icon drawn from the logo in the title
+(function(){
+    try {
+        var el = document.querySelector("h2 svg"); if (!el) return;
+        var xml = new XMLSerializer().serializeToString(el).replace("<svg ", '<svg width="256" height="256" ');
+        var img = new Image();
+        img.onload = function(){
+            try {
+                var cv = document.createElement("canvas"); cv.width = cv.height = 192;
+                var x = cv.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, 192, 192);
+                x.drawImage(img, 16, 16, 160, 160);
+                var ic = cv.toDataURL("image/png");
+                ["icon", "apple-touch-icon"].forEach(function(r){ var l = document.createElement("link"); l.rel = r; l.href = ic; document.head.appendChild(l); });
+            } catch (e) {}
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    } catch (e) {}
+})();
+</script>
+</body>
+</html>

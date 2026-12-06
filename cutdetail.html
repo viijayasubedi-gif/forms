@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMSS-CutDetail Data Entry Form</title>
+    <style>
+        :root { --primary: #4d662b; --bg: #f4f6f1; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 5px 15px 15px 15px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: #ffffff; max-width: 400px; width: 100%; padding: 8px 15px 15px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.30); border-top: 5px solid var(--primary); box-sizing: border-box; }
+        h2 { color: var(--primary); margin-top: 0; margin-bottom: 2px; text-align: center; border-bottom: 0px solid var(--primary); padding-bottom: 0px;font-size: 16px;}
+        .form-group { margin-bottom: 3px;display: flex; align-items: center; gap: 4px; }
+        label { font-weight: 600; color: #333; font-size: 12px; white-space: nowrap; width: 100px;}
+
+        input[type="text"], input[type="number"], select { flex: 1; min-width: 0; padding: 3px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 12px; height: 24px; }
+
+        .row { display: flex; flex-direction: column; gap: 0;}
+        .col { flex: 1; min-width: 0; }
+        .btn { display: block; width: 100%; padding: 5px; font-size: 11px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px; text-align: center; text-transform: uppercase; }
+        .btn-submit { background-color: var(--primary); color: white; }
+        .btn-export { background-color: #0078d4; color: white; }
+        .counter { text-align: center; font-weight: bold; margin: -4px 0px 2px 0; color: #7a3e00; background: #ffcc80; padding: 4px; border-radius: 4px; font-size: 11px; }
+        .preview-box { width: 100%; height: 40px; margin-top: 5px; font-family: monospace; font-size: 10px; padding: 5px; border: 1px solid #ccc; background: #fafafa; box-sizing: border-box; resize: none; }
+        h2 { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        h2 svg { width: 34px; height: 34px; flex: none; }
+        @media (max-width: 480px) { .row { flex-direction: column; gap: 0; } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sal tree and tiger"><g transform="translate(7 0) scale(.78)"><g style="fill:#4d662b"><circle cx="32" cy="20" r="13"/><circle cx="20" cy="27" r="9"/><circle cx="44" cy="27" r="9"/><circle cx="25" cy="12" r="8"/><circle cx="39" cy="12" r="8"/><circle cx="32" cy="31" r="10"/><path d="M29 36h6l1.5 20 3.5 6H24l3.5-6z"/></g><g style="fill:#ffffff;opacity:.3"><path transform="translate(20 19) rotate(-35)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(28 13) rotate(-15)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(36 22) rotate(25)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(15 31) rotate(10)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(40 33) rotate(-20)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(26 28) rotate(40)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/></g></g><path d="M49 51C56 52 58 57 55 61" style="fill:none;stroke:#4d662b;stroke-width:3.2;stroke-linecap:round"/><g style="fill:#4d662b;stroke:#ffffff;stroke-width:1.2;stroke-linejoin:round"><rect x="18" y="53" width="5.5" height="9" rx="2.2"/><rect x="25" y="54" width="5.5" height="8" rx="2.2"/><rect x="38" y="54" width="5.5" height="8" rx="2.2"/><rect x="45" y="53" width="5.5" height="9" rx="2.2"/><ellipse cx="33" cy="50" rx="17.5" ry="7.5"/><circle cx="7.5" cy="43" r="2.8"/><circle cx="18.5" cy="43" r="2.8"/><path d="M5 52L2.5 56.5 8 57z"/><path d="M21 52L23.5 56.5 18 57z"/><ellipse cx="13" cy="50" rx="8.5" ry="7.5"/></g><g style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round"><path d="M25 43.5L26.5 51"/><path d="M31 43L32.5 54"/><path d="M37 43.2L38.5 53"/><path d="M43 44L44 51.5"/><path d="M48 46L48.5 50.5"/><path d="M13 43.5L13 46.5"/><path d="M9.5 44.3L10.5 46.7"/><path d="M16.5 44.3L15.5 46.7"/><path d="M6 51.5L8 52.5"/><path d="M20 51.5L18 52.5"/></g><g style="fill:#ffffff"><circle cx="9.7" cy="49.2" r="1.2"/><circle cx="16.3" cy="49.2" r="1.2"/><path d="M11.6 52.6h2.8L13 54.4z"/></g></svg>SFMSS-CutDetail Data Entry</h2>
+
+    <div id="entryCounter" class="counter">Total Records: 0</div>
+
+    <form id="forestForm" onsubmit="return false;">
+        <div class="row">
+            <div class="form-group col"><label>Forest</label><input type="text" id="forest" placeholder="e.g., CF/ARG/DB/39/01" style="text-transform:uppercase;"></div>
+            <div class="form-group col"><label>ChDate</label><input type="text" id="chdate" placeholder="e.g., 2079/01/16q"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Fiscal Year</label><input type="text" id="fyear" placeholder="e.g., 2078/080"></div>
+            <div class="form-group col"><label>Hammer</label><input type="text" id="hammer" placeholder="e.g., BB185KA" style="text-transform:uppercase;"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Plot</label><input type="text" id="plot" placeholder="e.g., C1S2" style="text-transform:uppercase;"></div>
+            <div class="form-group col"><label>Chhapan</label><input type="number" id="chhapan" placeholder="e.g., 1"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>TN</label><input type="number" id="tn" placeholder="e.g., 450"></div>
+            <div class="form-group col">
+                <label>Species</label>
+                <input type="text" id="spp" list="sppList" placeholder="Type or select species" autocomplete="off">
+                <datalist id="sppList"></datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col">
+                <label>GPS</label>
+                <input type="text" id="gps" placeholder="Type or tap 📍 to capture">
+                <button type="button" id="gpsBtn" style="width:auto; padding:3px 10px; font-size:11px; font-weight:bold; background-color:#0078d4; color:white; border:none; border-radius:4px; cursor:pointer; white-space:nowrap;">📍</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Girth</label><input type="number" id="girth" step="any" placeholder="e.g., 214"></div>
+            <div class="form-group col"><label>Ht</label><input type="number" id="ht" step="any" placeholder="e.g., 20"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Cls</label><input type="number" id="cls" placeholder="e.g., 1"></div>
+            <div class="form-group col">
+                <label>Type</label>
+                <input type="text" id="type" list="typeList" placeholder="Type or select type" autocomplete="off">
+                <datalist id="typeList"></datalist>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col">
+                <label>VTI</label>
+                <select id="vti">
+                    <option value="">-- Select VTI --</option>
+                </select>
+            </div>
+            <div class="form-group col"><label>Re</label><input type="text" id="re" placeholder="e.g., Top broken"></div>
+        </div>
+
+<div class="form-group col" style="background:#f9fbf7; border:1px dashed var(--primary); padding:4px; border-radius:4px; display: flex; justify-content: flex-start; gap: 4px;">
+    <label for="photoFile" style="width: auto; min-width: 70px;">📸 Photo</label>
+    <input type="file" id="photoFile" accept="image/*" capture="environment">
+</div>
+
+
+ <button type="button" class="btn btn-submit" id="saveBtn">💾 Save Record</button>
+    </form>
+    <label style="margin-top:5px; font-weight:bold; display:block;">Current Batch Data Preview:</label>
+    <textarea id="dataPreview" class="preview-box" readonly placeholder="No data saved in this batch yet."></textarea>
+    <button type="button" class="btn btn-export" id="exportBtn">📤 Export all-CSV</button>
+</div>
+<script>
+    // 1. Initial configuration and safe startup initialization
+    const headers = ["Forest", "ChDate", "FYear", "Hammer", "Plot", "Chhapan", "TN", "Spp", "GPS", "Girth", "Ht", "Cls", "Type", "cTstamp", "Re", "VTI", "PhotoLink"];
+    let runtimeRecords = [];
+
+    // VTI lookup list: index (VTR) is stored as the option value; SciName/NepName shown as display text
+    const vtiOptions = [
+        { code: "280", sci: "Abies spp", nep: "ठिङग्रे सल्ला" },
+        { code: "281", sci: "Acacia catechu", nep: "खयर" },
+        { code: "282", sci: "Adina cordifolia", nep: "हल्दु, कर्मा" },
+        { code: "283", sci: "Albizia spp", nep: "शिरिस" },
+        { code: "284", sci: "Alnus nepalensis", nep: "उत्तिस" },
+        { code: "285", sci: "Anogeissus latifolia", nep: "धौटी, बाँझी" },
+        { code: "286", sci: "Bombax ceiba", nep: "सिमल" },
+        { code: "287", sci: "Cedrela toona", nep: "टुनी" },
+        { code: "288", sci: "Dalbergia sissoo", nep: "सिसौ" },
+        { code: "289", sci: "Eugenia jambolana", nep: "जामुन" },
+        { code: "290", sci: "Hymenodictyon excelsum", nep: "भुडकुल" },
+        { code: "291", sci: "Lagerstroemia parviflora", nep: "बोट धंगेरो" },
+        { code: "292", sci: "Michelia champaca", nep: "चाँप" },
+        { code: "293", sci: "Pinus roxberghii", nep: "खोटे सल्लो" },
+        { code: "294", sci: "Pinus wallichiana", nep: "गोब्रे सल्लो" },
+        { code: "295", sci: "Quercus spp", nep: "खस्रु" },
+        { code: "296", sci: "Schima wallichii", nep: "चिलाउने" },
+        { code: "297", sci: "Shorea robusta", nep: "साल" },
+        { code: "298", sci: "Terminalia alata", nep: "अस्ना" },
+        { code: "299", sci: "Trewia nudiflora", nep: "गुटेल" },
+        { code: "300", sci: "Tsuga spp", nep: "हेमलक" },
+        { code: "301", sci: "Miscellaneous Terai-Conifer", nep: "तराईका अन्य कोणधारी प्रजातीहरु" },
+        { code: "302", sci: "Miscellaneous Terai-Broadleaf", nep: "तराईका अन्य चौडापाते प्रजातीहरु" },
+        { code: "303", sci: "Miscellaneous Hill-Conifer", nep: "पहाडका अन्य कोणधारी प्रजातीहरु" },
+        { code: "304", sci: "Miscellaneous Hill-Broad leaf", nep: "पहाडका अन्य चौडापाते प्रजातीहरु" },
+        { code: "305", sci: "Formula(G2H/8PI)", nep: "शुत्र" },
+        { code: "407", sci: "NTFPs", nep: "गैकावपै" }
+    ];
+
+    // Type dropdown values
+    const typeOptions = ["RF", "PF", "TI", "FT", "FE", "BE", "FD", "MD", "MC", "PT", "PL", "PJ", "CJ", "MJ", "NJ", "BJ", "LJ", "H", "bRF", "bH", "ROT1", "Tn"];
+
+    // Populate the VTI dropdown.
+    // The visible option text is the SciName / NepName only (no code shown), so once a value
+    // is chosen the dropdown displays just that descriptive text. The underlying option
+    // value (what gets saved to the record/CSV) is still the numeric code/index.
+    function loadVtiDropdown() {
+        const dropdown = document.getElementById('vti');
+        vtiOptions.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt.code;
+            option.textContent = opt.sci + " / " + opt.nep;
+            dropdown.appendChild(option);
+        });
+    }
+
+    // Populate the Type suggestion list (input + datalist: selectable OR freely editable)
+    function loadTypeDropdown() {
+        const dropdown = document.getElementById('typeList');
+        typeOptions.forEach(t => {
+            const option = document.createElement('option');
+            option.value = t;
+            dropdown.appendChild(option);
+        });
+    }
+
+    // Force a text input's value to uppercase as the user types, preserving cursor position
+    function attachUppercase(inputEl) {
+        if (!inputEl) return;
+        inputEl.addEventListener('input', function() {
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.toUpperCase();
+            if (start !== null && end !== null) this.setSelectionRange(start, end);
+        });
+    }
+
+    // Build a clean, locale-independent "yyyy-mm-dd hh:mm:ss" string (24-hour clock,
+    // zero-padded, no fractional seconds, no comma). This is directly compatible with
+    // Excel/Access datetime parsing, unlike Date.prototype.toLocaleString().
+    function formatDateTime(date) {
+        let yr = date.getFullYear();
+        let mo = String(date.getMonth() + 1).padStart(2, '0');
+        let dy = String(date.getDate()).padStart(2, '0');
+        let hr = String(date.getHours()).padStart(2, '0');
+        let mn = String(date.getMinutes()).padStart(2, '0');
+        let sc = String(date.getSeconds()).padStart(2, '0');
+        return yr + "-" + mo + "-" + dy + " " + hr + ":" + mn + ":" + sc;
+    }
+
+    // Safely parse existing items from local browser memory on page boot
+    try {
+        const storedData = localStorage.getItem('vti_batch_data');
+        if (storedData) {
+            runtimeRecords = JSON.parse(storedData) || [];
+        }
+    } catch (e) {
+        console.error("Could not read local storage records:", e);
+        runtimeRecords = [];
+    }
+
+    // Function to calculate and apply the next increment values
+    function applyAutoIncrements() {
+        let nextIndex = runtimeRecords.length + 1;
+
+        let chhapanField = document.getElementById('chhapan');
+        let tnField = document.getElementById('tn');
+
+        if (chhapanField) chhapanField.value = nextIndex;
+        if (tnField) tnField.value = nextIndex;
+    }
+
+    // Fetch species.txt and populate the datalist so the Species field can be
+    // either typed freely OR chosen from the suggested list. Also auto-retains
+    // the last used species as a starting value for convenience.
+    function loadSpeciesAndRetainChoice() {
+        fetch('species.txt')
+            .then(response => {
+                if (!response.ok) throw new Error('File not found');
+                return response.text();
+            })
+            .then(textData => {
+                const dropdown = document.getElementById('sppList');
+                dropdown.innerHTML = '';
+
+                const speciesList = textData.split(/\r?\n/).filter(line => line.trim() !== '');
+                speciesList.forEach(speciesName => {
+                    const option = document.createElement('option');
+                    option.value = speciesName.trim();
+                    dropdown.appendChild(option);
+                });
+
+                if (runtimeRecords && runtimeRecords.length > 0) {
+                    const lastRecord = runtimeRecords[runtimeRecords.length - 1];
+                    if (lastRecord.Spp) {
+                        const sppInput = document.getElementById('spp');
+                        if (sppInput) sppInput.value = lastRecord.Spp;
+                    }
+                }
+            })
+            .catch(error => {
+                console.error("Error reading species.txt:", error);
+                const sppInput = document.getElementById('spp');
+                if (sppInput) sppInput.placeholder = "⚠️ Could not load list — type manually";
+            });
+    }
+
+    // Capture device GPS coordinates (Android/Chrome geolocation) into the GPS field.
+    // The field is NOT readonly, so the user can also type/edit the value manually.
+    function captureGPS() {
+        const gpsField = document.getElementById('gps');
+        const btn = document.getElementById('gpsBtn');
+
+        if (!navigator.geolocation) {
+            alert("⚠️ GPS is not supported on this device/browser.");
+            return;
+        }
+
+        btn.disabled = true;
+        const originalLabel = btn.innerText;
+        btn.innerText = "⏳";
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude.toFixed(6);
+                const lon = position.coords.longitude.toFixed(6);
+                gpsField.value = lat + ", " + lon;
+                btn.disabled = false;
+                btn.innerText = originalLabel;
+            },
+            function(error) {
+                alert("⚠️ Could not get GPS location: " + error.message + "\n\nMake sure location access is allowed for this page.");
+                btn.disabled = false;
+                btn.innerText = originalLabel;
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+    }
+
+    // Helper: build the standard photo filename for a record (forest-Chhapan-Timestamp.ext), timestamp = yyyymmddhhmmss
+    function buildPhotoFilename(file) {
+        let originalName = file.name;
+        let dotIndex = originalName.lastIndexOf('.');
+        let ext = dotIndex >= 0 ? originalName.substring(dotIndex).toLowerCase() : "";
+        if (!ext || ext.length > 5) ext = ".jpg";
+
+        let forestRaw = document.getElementById('forest') ? document.getElementById('forest').value.trim().toLowerCase() : 'forest';
+        let forestClean = forestRaw.replace(/[^a-z0-9]/g, '');
+        if (!forestClean) forestClean = 'forest';
+
+        let chhapanValue = document.getElementById('chhapan') ? document.getElementById('chhapan').value : '1';
+
+        let now = new Date();
+        let yr = String(now.getFullYear());
+        let mo = String(now.getMonth() + 1).padStart(2, '0');
+        let dy = String(now.getDate()).padStart(2, '0');
+        let hr = String(now.getHours()).padStart(2, '0');
+        let mn = String(now.getMinutes()).padStart(2, '0');
+        let sc = String(now.getSeconds()).padStart(2, '0');
+        let compactTime = yr + mo + dy + hr + mn + sc;
+
+        return forestClean + "-" + chhapanValue + "-" + compactTime + ext;
+    }
+
+    // Helper: trigger an actual download of the photo file to the device, using the standard filename
+    function savePhotoToDevice(file, filename) {
+        try {
+            let objectUrl = URL.createObjectURL(file);
+            let link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            // Revoke shortly after to free memory, once the browser has started the download
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+        } catch (e) {
+            console.error("Could not save photo to device:", e);
+        }
+    }
+
+    // CSV field escaping helper (handles embedded quotes/commas/newlines)
+    function csvEscape(value) {
+        let str = (value === undefined || value === null) ? '' : String(value);
+        return '"' + str.replace(/"/g, '""') + '"';
+    }
+
+    // Window Onload: populate species list, refresh preview/counter
+    window.onload = function() {
+        loadSpeciesAndRetainChoice();
+        loadVtiDropdown();
+        loadTypeDropdown();
+        attachUppercase(document.getElementById('forest'));
+        attachUppercase(document.getElementById('plot'));
+        attachUppercase(document.getElementById('hammer'));
+        const gpsBtn = document.getElementById('gpsBtn');
+        if (gpsBtn) gpsBtn.addEventListener('click', captureGPS);
+        if (runtimeRecords && runtimeRecords.length > 0) {
+            document.getElementById('entryCounter').innerHTML = "Total Records: " + runtimeRecords.length;
+            let displayLines = [];
+            for (let i = 0; i < runtimeRecords.length; i++) {
+                displayLines.push("Forest: " + runtimeRecords[i].Forest + " | Plot: " + runtimeRecords[i].Plot + " | Chhapan: " + runtimeRecords[i].Chhapan);
+            }
+            document.getElementById('dataPreview').value = displayLines.join("\n");
+        }
+        applyAutoIncrements();
+    };
+
+    // 3. Save Record Button Functionality (with custom validation)
+    document.getElementById('saveBtn').onclick = function() {
+        const requiredFields = [
+            { id: 'forest', name: 'Forest' },
+            { id: 'chdate', name: 'ChDate' },
+            { id: 'fyear', name: 'Fiscal Year' },
+            { id: 'hammer', name: 'Hammer' },
+            { id: 'plot', name: 'Plot' },
+            { id: 'chhapan', name: 'Chhapan' },
+            { id: 'tn', name: 'TN' },
+            { id: 'spp', name: 'Species' },
+            { id: 'gps', name: 'GPS' },
+            { id: 'girth', name: 'Girth' },
+            { id: 'ht', name: 'Ht' },
+            { id: 'cls', name: 'Cls' },
+            { id: 'type', name: 'Type' }
+        ];
+
+        for (let i = 0; i < requiredFields.length; i++) {
+            let field = document.getElementById(requiredFields[i].id);
+            if (!field || !field.value.toString().trim()) {
+                alert("⚠️ Please enter the " + requiredFields[i].name + " field!");
+                if (field) field.focus();
+                return;
+            }
+        }
+
+        // Handle photo: compute filename once, save actual file to device, reuse the name in the record
+        let photoFilename = "";
+        let fileInput = document.getElementById('photoFile');
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+            let file = fileInput.files[0];
+            photoFilename = buildPhotoFilename(file);
+            savePhotoToDevice(file, photoFilename);
+        }
+
+        // --- ACTUAL SAVE LOGIC ---
+        let newRecord = {};
+        headers.forEach(h => {
+            let elId = h.toLowerCase();
+
+            if (h === 'PhotoLink') {
+                newRecord[h] = photoFilename;
+            } else if (elId === 'ctstamp') {
+                newRecord[h] = formatDateTime(new Date());
+            } else {
+                let element = document.getElementById(elId);
+                newRecord[h] = element ? element.value.trim() : "";
+            }
+        });
+
+        runtimeRecords.push(newRecord);
+
+        try {
+            localStorage.setItem('vti_batch_data', JSON.stringify(runtimeRecords));
+        } catch (e) {
+            console.error("Local storage update error", e);
+        }
+
+        document.getElementById('entryCounter').innerHTML = "Total Records: " + runtimeRecords.length;
+
+        let displayLines = [];
+        for (let i = 0; i < runtimeRecords.length; i++) {
+            displayLines.push("Forest: " + runtimeRecords[i].Forest + " | Plot: " + runtimeRecords[i].Plot + " | Chhapan: " + runtimeRecords[i].Chhapan);
+        }
+        document.getElementById('dataPreview').value = displayLines.join("\n");
+
+        // Clear ONLY the per-tree changing values (keep Forest/ChDate/FYear/Hammer/Plot/Type as carried-over batch context)
+        const clearTargets = ['gps', 'girth', 'ht', 'cls', 're', 'vti', 'photoFile'];
+        clearTargets.forEach(id => {
+            let inputEl = document.getElementById(id);
+            if (inputEl) inputEl.value = "";
+        });
+
+        applyAutoIncrements();
+
+        let nextFocus = document.getElementById('girth');
+        if (nextFocus) nextFocus.focus();
+    };
+
+    // 4. Export CSV button mapping framework with dynamic CutD_Forest_DateTime naming (timestamp = yyyyMMddHHmmss)
+    document.getElementById('exportBtn').onclick = function() {
+        if (runtimeRecords.length === 0) {
+            alert("⚠️ No records found to export!");
+            return;
+        }
+
+        let clearMemory = confirm("📥 Export Data Batch?\n\nClicking OK will export your CSV file and safely CLEAR all temporary data from your browser memory.");
+
+        if (!clearMemory) {
+            return;
+        }
+
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, '0');
+        let day = String(today.getDate()).padStart(2, '0');
+
+        let hours = String(today.getHours()).padStart(2, '0');
+        let minutes = String(today.getMinutes()).padStart(2, '0');
+        let seconds = String(today.getSeconds()).padStart(2, '0');
+
+        // Derive a clean forest token from the current Forest field (falls back to the
+        // most recent saved record's Forest value if the field is currently empty)
+        let forestRaw = document.getElementById('forest') ? document.getElementById('forest').value.trim().toLowerCase() : '';
+        if (!forestRaw && runtimeRecords.length > 0 && runtimeRecords[runtimeRecords.length - 1].Forest) {
+            forestRaw = runtimeRecords[runtimeRecords.length - 1].Forest.trim().toLowerCase();
+        }
+        let forestClean = forestRaw.replace(/[^a-z0-9]/g, '');
+        if (!forestClean) forestClean = 'forest';
+
+        let dynamicFileName = "CutD_" + forestClean + "_" + year + month + day + hours + minutes + seconds + ".csv";
+
+        // Properly escaped CSV (handles embedded quotes/commas/newlines in any field)
+        let csvContent = headers.map(csvEscape).join(",") + "\r\n"
+            + runtimeRecords.map(r => headers.map(h => csvEscape(r[h])).join(",")).join("\r\n");
+
+        // Use a Blob + object URL instead of a data: URI:
+        // - avoids "#" in any field (e.g. remarks) silently truncating the download
+        // - more reliable download behavior on Android/mobile browsers
+        // A leading UTF-8 BOM is included so Excel correctly displays Devanagari (Nepali) text
+        // instead of showing garbled characters.
+        let bom = "\uFEFF";
+        let blob = new Blob([bom + csvContent], { type: "text/csv;charset=utf-8;" });
+        let blobUrl = URL.createObjectURL(blob);
+
+        let link = document.createElement("a");
+        link.setAttribute("href", blobUrl);
+        link.setAttribute("download", dynamicFileName);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+
+        runtimeRecords = [];
+        localStorage.removeItem('vti_batch_data');
+
+        document.getElementById('entryCounter').innerHTML = "Total Records: 0";
+        document.getElementById('dataPreview').value = "";
+
+        applyAutoIncrements();
+
+        setTimeout(function() {
+            alert("🧹 Batch exported and temporary cache memory successfully cleared!");
+        }, 300);
+    };
+
+</script>
+<script>
+// Home-screen / tab icon drawn from the logo in the title
+(function(){
+    try {
+        var el = document.querySelector("h2 svg"); if (!el) return;
+        var xml = new XMLSerializer().serializeToString(el).replace("<svg ", '<svg width="256" height="256" ');
+        var img = new Image();
+        img.onload = function(){
+            try {
+                var cv = document.createElement("canvas"); cv.width = cv.height = 192;
+                var x = cv.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, 192, 192);
+                x.drawImage(img, 16, 16, 160, 160);
+                var ic = cv.toDataURL("image/png");
+                ["icon", "apple-touch-icon"].forEach(function(r){ var l = document.createElement("link"); l.rel = r; l.href = ic; document.head.appendChild(l); });
+            } catch (e) {}
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    } catch (e) {}
+})();
+</script>
+<script>
+// Offline: shared service worker (sw.js) keeps this form available without internet
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function (e) { console.error('SW failed', e); });
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+</script>
+</body>
+</html>

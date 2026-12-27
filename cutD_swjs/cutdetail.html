@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SFMSS-CutDetail Data Entry Form</title>
+    <style>
+        :root { --primary: #4d662b; --bg: #f4f6f1; }
+        body { font-family: 'Segoe UI', sans-serif; background-color: var(--bg); margin: 0; padding: 5px 15px 15px 15px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: #ffffff; max-width: 400px; width: 100%; padding: 8px 15px 15px 15px; border-radius: 8px; box-shadow: 0 4px 10px rgba(0,0,0,0.30); border-top: 5px solid var(--primary); box-sizing: border-box; }
+        h2 { color: var(--primary); margin-top: 0; margin-bottom: 2px; text-align: center; border-bottom: 0px solid var(--primary); padding-bottom: 0px;font-size: 16px;}
+        .form-group { margin-bottom: 3px;display: flex; align-items: center; gap: 4px; }
+        label { font-weight: 600; color: #333; font-size: 12px; white-space: nowrap; width: 100px;}
+
+        input[type="text"], input[type="number"], select { flex: 1; min-width: 0; padding: 3px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; font-size: 12px; height: 24px; }
+
+        .row { display: flex; flex-direction: column; gap: 0;}
+        .col { flex: 1; min-width: 0; }
+        .btn { display: block; width: 100%; padding: 5px; font-size: 11px; font-weight: bold; border: none; border-radius: 4px; cursor: pointer; margin-top: 5px; text-align: center; text-transform: uppercase; }
+        .btn-submit { background-color: var(--primary); color: white; }
+        .btn-export { background-color: #0078d4; color: white; }
+        .counter { text-align: center; font-weight: bold; margin: -4px 0px 2px 0; color: #7a3e00; background: #ffcc80; padding: 4px; border-radius: 4px; font-size: 11px; }
+        .preview-box { width: 100%; height: 40px; margin-top: 5px; font-family: monospace; font-size: 10px; padding: 5px; border: 1px solid #ccc; background: #fafafa; box-sizing: border-box; resize: none; }
+        h2 { display: flex; align-items: center; justify-content: center; gap: 6px; }
+        h2 svg { width: 34px; height: 34px; flex: none; }
+        @media (max-width: 480px) { .row { flex-direction: column; gap: 0; } }
+            #report { display:none; position:fixed; inset:0; overflow:auto; background:#fff; color:#000; padding:10px; z-index:20; font-size:12px; }
+        #report input { border:none; border-bottom:1px dotted #777; font:inherit; width:150px; }
+        #report table { border-collapse:collapse; width:100%; margin-top:8px; }
+        #report th, #report td { border:1px solid #bbb; padding:2px 4px; white-space:nowrap; }
+        #repHead p { margin:3px 0; }
+        #report #sumTable th { white-space:normal; }
+        #sumTable td + td { text-align:right; }
+        #sumTable tr.sum-total td { font-weight:bold; }
+        #report #repOffice { width:100%; max-width:480px; text-align:center; font-weight:bold; font-size:1.3em; }
+        /* कै (last) has a limited width; other columns share the spare space */
+        #report #repTable th:nth-child(5), #report #repTable td:nth-child(5) { width:15%; }
+        #report #repTable th:nth-child(1), #report #repTable td:nth-child(1) { width:12%; }
+        #report #repTable th:nth-child(2), #report #repTable td:nth-child(2) { width:8%; }
+        #report #repTable th:nth-child(3), #report #repTable td:nth-child(3), #report #repTable th:nth-child(4), #report #repTable td:nth-child(4) { min-width:5ch; }
+        #report #repTable th:last-child, #report #repTable td:last-child { width:12%; min-width:9ch; white-space:normal; }
+        #report #sumTable tr.sum-total td:last-child { white-space:pre; }
+        @media print { #sumPage { break-before:page; margin-top:0 !important; } #repOffice::placeholder { color:transparent; } #report #repOffice { border:none; } }
+        .rep-actions { display:flex; gap:6px; }
+        @page { size: A4 portrait; margin: 8mm 8mm 8mm 10mm; @top-right { content: counter(page, devanagari) "/" counter(pages, devanagari); font-size: 9px; } @bottom-left { content: "SFMSS-CutDetail"; font-size: 9px; } }
+        @media print { body { display:block; padding:0; background:#fff; } .container, .rep-actions { display:none !important; } #report { position:static; overflow:visible; padding:0; font-size:9px; } #report table { font-size:8.5px; } #report th, #report td { padding:1px 2px; } #report th { white-space:normal; } #report thead { display:table-header-group; } #report tr { break-inside:avoid; } #report div { overflow:visible !important; } }
+    </style>
+<style>.req{color:#d00;margin-left:2px}</style>
+</head>
+<body>
+
+<div class="container">
+    <h2><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sal tree and tiger"><g transform="translate(7 0) scale(.78)"><g style="fill:#4d662b"><circle cx="32" cy="20" r="13"/><circle cx="20" cy="27" r="9"/><circle cx="44" cy="27" r="9"/><circle cx="25" cy="12" r="8"/><circle cx="39" cy="12" r="8"/><circle cx="32" cy="31" r="10"/><path d="M29 36h6l1.5 20 3.5 6H24l3.5-6z"/></g><g style="fill:#ffffff;opacity:.3"><path transform="translate(20 19) rotate(-35)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(28 13) rotate(-15)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(36 22) rotate(25)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(15 31) rotate(10)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(40 33) rotate(-20)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/><path transform="translate(26 28) rotate(40)" d="M0 0C3-3.2 7-3.2 10 0C7 3.2 3 3.2 0 0Z"/></g></g><path d="M49 51C56 52 58 57 55 61" style="fill:none;stroke:#4d662b;stroke-width:3.2;stroke-linecap:round"/><g style="fill:#4d662b;stroke:#ffffff;stroke-width:1.2;stroke-linejoin:round"><rect x="18" y="53" width="5.5" height="9" rx="2.2"/><rect x="25" y="54" width="5.5" height="8" rx="2.2"/><rect x="38" y="54" width="5.5" height="8" rx="2.2"/><rect x="45" y="53" width="5.5" height="9" rx="2.2"/><ellipse cx="33" cy="50" rx="17.5" ry="7.5"/><circle cx="7.5" cy="43" r="2.8"/><circle cx="18.5" cy="43" r="2.8"/><path d="M5 52L2.5 56.5 8 57z"/><path d="M21 52L23.5 56.5 18 57z"/><ellipse cx="13" cy="50" rx="8.5" ry="7.5"/></g><g style="fill:none;stroke:#ffffff;stroke-width:2;stroke-linecap:round"><path d="M25 43.5L26.5 51"/><path d="M31 43L32.5 54"/><path d="M37 43.2L38.5 53"/><path d="M43 44L44 51.5"/><path d="M48 46L48.5 50.5"/><path d="M13 43.5L13 46.5"/><path d="M9.5 44.3L10.5 46.7"/><path d="M16.5 44.3L15.5 46.7"/><path d="M6 51.5L8 52.5"/><path d="M20 51.5L18 52.5"/></g><g style="fill:#ffffff"><circle cx="9.7" cy="49.2" r="1.2"/><circle cx="16.3" cy="49.2" r="1.2"/><path d="M11.6 52.6h2.8L13 54.4z"/></g></svg>SFMSS-CutDetail Data Entry</h2>
+
+    <div id="entryCounter" class="counter">Total Records: 0 | काठ: 0.00 | दाउरा: 0.00 (0.00 चट्टा)</div>
+
+    <form id="forestForm" onsubmit="return false;">
+        <div class="row">
+            <div class="form-group col"><label>Forest<span class="req">*</span></label><input type="text" id="forest" placeholder="e.g., CF/ARG/DB/39/01" style="text-transform:uppercase;"></div>
+            <div class="form-group col"><label>ChDate<span class="req">*</span></label><input type="text" id="chdate" maxlength="11" autocomplete="off" placeholder="e.g., 2083/07/19 or 2083/07/19q"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Fiscal Year<span class="req">*</span></label><input type="text" id="fyear" maxlength="8" inputmode="numeric" autocomplete="off" placeholder="e.g., 2083/084"></div>
+            <div class="form-group col"><label>Hammer<span class="req">*</span></label><input type="text" id="hammer" placeholder="e.g., BB185KA" style="text-transform:uppercase;"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Plot<span class="req">*</span></label><input type="text" id="plot" placeholder="e.g., C1S2" style="text-transform:uppercase;"></div>
+            <div class="form-group col"><label>Chhapan<span class="req">*</span></label><input type="number" id="chhapan" placeholder="e.g., 1"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>TN</label><input type="number" id="tn" placeholder="e.g., 450"></div>
+            <div class="form-group col">
+                <label>Species<span class="req">*</span></label>
+                <div style="position:relative; flex:1; min-width:0; display:flex;">
+                    <input type="text" id="spp" style="width:100%;" placeholder="Type or select species" autocomplete="off">
+                    <div id="sppDrop" style="display:none; position:absolute; top:100%; left:0; min-width:100%; width:max-content; max-width:75vw; max-height:200px; overflow-y:auto; z-index:20; background:#fff; color:#000; border:1px solid #999; border-radius:4px; box-shadow:0 4px 10px rgba(0,0,0,.25);"></div>
+                </div>
+                <datalist id="sppList"></datalist>
+                <div id="sppInfo" style="font-size:11px; color:#555;"></div>
+                <div id="sppCodeWrap" style="display:none; flex:0 0 40%;"><select id="sppCode" aria-label="Species code" style="width:100%;">
+                    <option value="">-- Select code --</option>
+                    <option value="301">301 Miscellaneous Terai-Conifer</option>
+                    <option value="302">302 Miscellaneous Terai-Broadleaf</option>
+                    <option value="303">303 Miscellaneous Hill-Conifer</option>
+                    <option value="304">304 Miscellaneous Hill-Broadleaf</option>
+                </select></div>
+                
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col">
+                <label>GPS</label>
+                <input type="text" id="gps" placeholder="Type or tap 📍 to capture">
+                <button type="button" id="gpsBtn" style="width:auto; padding:3px 10px; font-size:11px; font-weight:bold; background-color:#0078d4; color:white; border:none; border-radius:4px; cursor:pointer; white-space:nowrap;">📍</button>
+            </div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Girth<span class="req">*</span></label><input type="number" id="girth" step="any" max="300" placeholder="e.g., 214"></div>
+            <div class="form-group col"><label>Ht<span class="req">*</span></label><input type="number" id="ht" step="any" max="35" placeholder="e.g., 20"></div>
+        </div>
+        <div class="row">
+            <div class="form-group col"><label>Cls<span class="req">*</span></label><input type="number" id="cls" placeholder="e.g., 1"></div>
+            <div class="form-group col">
+                <label>Type<span class="req">*</span></label>
+                <input type="text" id="type" list="typeList" placeholder="Type or select type" autocomplete="off">
+                <datalist id="typeList"></datalist>
+            </div>
+        </div>
+        <div id="sppWarn" role="alert" style="color:#b00020; font-size:12px; font-weight:bold;"></div>
+        <div class="row">
+            <div class="form-group col">
+                <label>VTI<span class="req">*</span></label>
+                <select id="vti">
+                    <option value="">-- Select VTI --</option>
+                </select>
+            </div>
+            <div class="form-group col"><label>Re</label><input type="text" id="re" placeholder="e.g., Top broken"></div>
+        </div>
+
+<div class="form-group col" style="background:#f9fbf7; border:1px dashed var(--primary); padding:4px; border-radius:4px; display: flex; justify-content: flex-start; gap: 4px;">
+    <label for="photoFile" style="width: auto; min-width: 70px;">📸 Photo</label>
+    <input type="file" id="photoFile" accept="image/*" capture="environment">
+</div>
+
+
+ <div id="volBox" aria-live="polite" style="margin-top:5px; padding:5px; border-radius:4px; background:#eef3e6; color:#4d662b; font-size:12px; font-weight:bold; text-align:center;"></div>
+<style>#volBox:empty{display:none}</style>
+ <button type="button" class="btn btn-submit" id="saveBtn">💾 Save Record</button>
+ <button type="button" class="btn" id="cancelEditBtn" style="display:none">✖ Cancel Edit</button>
+    </form>
+    <label style="margin-top:5px; font-weight:bold; display:block;">Saved Records (tap to edit):</label>
+    <div id="dataPreview" class="preview-box" style="height:110px; overflow-y:auto;"></div>
+    <button type="button" class="btn btn-export" id="exportBtn">📤 Export all-CSV</button>
+    <button type="button" class="btn btn-submit" id="reportBtn">📄 रिपोर्ट</button>
+</div>
+<div id="report">
+    <div class="rep-actions">
+        <button type="button" class="btn btn-submit" id="repPrint">🖨️ Print / PDF</button>
+        <button type="button" class="btn btn-export" id="repCsv">📊 Excel (CSV)</button>
+        <button type="button" class="btn" id="repClose">✖ Close</button>
+    </div>
+    <div id="repHead">
+        <p style="text-align:center"><input id="repOffice" placeholder="कार्यालयको नाम" aria-label="कार्यालयको नाम"></p>
+        <p>वनको नामः <input id="repForest"> &nbsp; कोडः <b id="repCode"></b></p>
+        <p>छपान टाँचाः <b id="repHammer"></b> &nbsp; छपान मितिः <b id="repDate"></b> &nbsp; आ.ब.: <b id="repFy"></b> &nbsp; QG|H: <b id="repQ"></b> <b id="repErr" style="color:#d00"></b></p>
+        <p style="text-align:right">जम्मा काठ: <b id="repVn"></b> क्यु.फि. &nbsp; जम्मा दाउरा: <b id="repFw"></b> क्यु.फि. (<b id="repFc"></b> चट्टा)</p>
+        <p>छपान गर्नेः १ <input id="repBy1"> २ <input id="repBy2"> ३ <input id="repBy3"></p>
+    </div>
+    <div style="text-align:center; font-weight:bold; margin-top:8px;">छपान मूल्याङ्कन विवरण</div>
+    <div style="overflow-x:auto;"><table id="repTable"></table><p style="margin:4px 0;">नोटः रुख संख्यामा, काठ र दाउरा घन फिटमा उल्लेख गरिएको ।</p></div>
+    <div id="sumPage" style="overflow-x:auto; margin-top:12px;"><b>सारांश (प्रजाती र क्लास अनुसार)</b><table id="sumTable"></table><p style="margin:4px 0;">नोटः रुख संख्यामा, काठ र दाउरा घन फिटमा उल्लेख गरिएको ।</p></div>
+    <p id="repNew" style="margin-top:8px; white-space:pre-line;"></p>
+</div>
+<script>
+    // 1. Initial configuration and safe startup initialization
+    const headers = ["Forest", "ChDate", "FYear", "Hammer", "Plot", "Chhapan", "TN", "Spp", "GPS", "Girth", "Ht", "Cls", "Type", "cTstamp", "Re", "VTI", "PhotoLink"];
+    let runtimeRecords = [];
+
+    // ---- Volume model (parameters from vtparameters.txt, joined on VTI) ----
+    // VTI: [TSVPa, TSVPb, TSVPc, 10SVPa1, 10SVPb1, BVPs, BVPm, BVPb]
+    const vtParams = {
+        280: [-2.4453, 1.722, 1.0757, 5.4443, -2.6902, .436, .372, .355],
+        281: [-2.3256, 1.6476, 1.0552, 5.4401, -2.491, .443, .511, .71],
+        282: [-2.5626, 1.8598, .8783, 5.4681, -2.491, .443, .511, .71],
+        283: [-2.4284, 1.7609, .9662, 4.4031, -2.2094, .443, .511, .71],
+        284: [-2.7761, 1.9006, .9428, 6.019, -2.7271, .803, 1.226, 1.51],
+        285: [-2.272, 1.7499, .9174, 4.9502, -2.3353, .443, .511, .71],
+        286: [-2.3865, 1.7414, 1.0063, 4.5554, -2.3009, .443, .511, .71],
+        287: [-2.1832, 1.8679, .7569, 4.9705, -2.3436, .443, .511, .71],
+        288: [-2.1959, 1.6567, .9899, 4.358, -2.1559, .684, .684, .684],
+        289: [-2.5693, 1.8816, .8498, 5.1749, -2.3636, .443, .511, .71],
+        290: [-2.585, 1.9437, .7902, 5.3349, -2.4428, .443, .511, .71],
+        291: [-2.3411, 1.7246, .9702, 5.3349, -2.4428, .443, .511, .71],
+        292: [-2.0152, 1.8555, .763, 3.3499, -2.0161, .443, .511, .71],
+        293: [-2.977, 1.9235, 1.0019, 6.2696, -2.8252, .189, .256, .3],
+        294: [-2.8195, 1.725, 1.1623, 5.7216, -2.6788, .683, .488, .41],
+        295: [-2.36, 1.968, .7469, 4.8511, -2.4494, .747, .96, 1.06],
+        296: [-2.7385, 1.8155, 1.0072, 7.4617, -3.0676, .52, .186, .168],
+        297: [-2.4554, 1.9026, .8352, 5.2026, -2.4788, .055, .341, .357],
+        298: [-2.4616, 1.8497, .88, 4.5968, -2.2305, .443, .511, .71],
+        299: [-2.4585, 1.8043, .922, 5.3475, -2.4774, .443, .511, .71],
+        300: [-2.5293, 1.7815, 1.0369, 5.2774, -2.6483, .436, .372, .355],
+        301: [-2.3993, 1.7836, .9546, 4.8991, -2.3406, .436, .372, .355],
+        302: [-2.3993, 1.7836, .9546, 4.8991, -2.3406, .443, .511, .71],
+        303: [-2.3204, 1.8507, .8223, 5.5323, -2.4815, .436, .372, .355],
+        304: [-2.3204, 1.8507, .8223, 5.5323, -2.4815, .443, .511, .71]
+    };
+    const volHeaders = ["Vs", "Vc", "Bv", "Vt", "Vg", "Vn", "Fw", "Fc"];
+    const netFactor = { 1: 0.80, 2: 0.60, 3: 0.30, 4: 0 };
+
+    function computeVolumes(r) {
+        const out = {};
+        volHeaders.forEach(k => out[k] = "");
+        const p = vtParams[r.VTI];
+        const d = parseFloat(r.Girth) / Math.PI;   // diameter, cm
+        const ht = parseFloat(r.Ht);               // height, m
+        const cls = Number(r.Cls);
+        if (!p || !(d > 0) || !(ht > 0) || !(cls in netFactor)) return out;
+
+        const [a, b, c, a10, b10, bs, bm, bb] = p;
+        const Vs = Math.exp(a + b * Math.log(d) + c * Math.log(ht)) / 1000;
+        const Vc = Vs * 35.3147;
+        let R;
+        if (d < 10) R = bs;
+        else if (d < 40) R = ((d - 10) * bm + (40 - d) * bs) / 30;
+        else if (d < 70) R = ((d - 40) * bb + (70 - d) * bm) / 30;
+        else R = bb;
+        const Bv = /^\s*[1१]/.test(r.Re || "") ? 0 : Vc * R;   // Re starting with 1: no branch volume
+        const Vt = Vc + Bv;
+        const V10 = Vc * Math.min(1, Math.exp(a10 + b10 * Math.log(d)));
+        const Vg = Vc - V10;
+
+        const khair = r.VTI === "281" || /khair|khayar|catechu|खयर/i.test(r.Spp || "");
+        let Vn = Vg * netFactor[cls];
+        if (khair) Vn = Vc;
+        if (cls === 4 && !khair) Vn = 0;           // class 4: all firewood, except Khair
+        const Fw = khair ? 0 : (Vt - Vn) * 0.5;    // Khair has no firewood; uses Vn before the q factor
+        if (/q\s*$/i.test(r.ChDate || '')) Vn *= 0.785;   // q after ChDate: timber only
+
+        const all = { Vs, Vc, Bv, Vt, Vg, Vn, Fw, Fc: Fw / 333.33 };
+        volHeaders.forEach(k => out[k] = all[k].toFixed(k === "Vs" || k === "Fc" ? 4 : 2));
+        return out;
+    }
+
+    // Record count with running totals (cft) of all saved, not yet exported, records
+    function updateCounter() {
+        let vn = 0, fw = 0;
+        runtimeRecords.forEach(r => {
+            const v = computeVolumes(r);
+            vn += Number(v.Vn) || 0;
+            fw += Number(v.Fw) || 0;
+        });
+        const bar = document.getElementById('entryCounter');
+        bar.textContent =
+            "Total Records: " + runtimeRecords.length + " | काठ: " + vn.toFixed(2) + " | दाउरा: " + fw.toFixed(2) + " (" + (fw / 333.33).toFixed(2) + " चट्टा)";
+    }
+
+    function showVolumes() {
+        showSpecies();
+        const val = id => document.getElementById(id).value.trim();
+        const v = computeVolumes({ VTI: val('vti'), Girth: val('girth'), Ht: val('ht'), Cls: val('cls'), Spp: val('spp'), ChDate: val('chdate'), Re: val('re') });
+        document.getElementById('volBox').textContent = v.Vn === ""
+            ? ""
+            : "काठ " + v.Vn + " cft | दाउरा " + v.Fw + " cft | Vt " + v.Vt + " cft | Fc " + v.Fc;
+    }
+    ['vti', 'girth', 'ht', 'cls', 'spp', 'chdate', 're'].forEach(id => document.getElementById(id).addEventListener('input', showVolumes));
+
+    // VTI lookup list: index (VTR) is stored as the option value; SciName/NepName shown as display text
+    const vtiOptions = [
+        { code: "280", sci: "Abies spp", nep: "ठिङग्रे सल्ला" },
+        { code: "281", sci: "Acacia catechu", nep: "खयर" },
+        { code: "282", sci: "Adina cordifolia", nep: "हल्दु, कर्मा" },
+        { code: "283", sci: "Albizia spp", nep: "शिरिस" },
+        { code: "284", sci: "Alnus nepalensis", nep: "उत्तिस" },
+        { code: "285", sci: "Anogeissus latifolia", nep: "धौटी, बाँझी" },
+        { code: "286", sci: "Bombax ceiba", nep: "सिमल" },
+        { code: "287", sci: "Cedrela toona", nep: "टुनी" },
+        { code: "288", sci: "Dalbergia sissoo", nep: "सिसौ" },
+        { code: "289", sci: "Eugenia jambolana", nep: "जामुन" },
+        { code: "290", sci: "Hymenodictyon excelsum", nep: "भुडकुल" },
+        { code: "291", sci: "Lagerstroemia parviflora", nep: "बोट धंगेरो" },
+        { code: "292", sci: "Michelia champaca", nep: "चाँप" },
+        { code: "293", sci: "Pinus roxberghii", nep: "खोटे सल्लो" },
+        { code: "294", sci: "Pinus wallichiana", nep: "गोब्रे सल्लो" },
+        { code: "295", sci: "Quercus spp", nep: "खस्रु" },
+        { code: "296", sci: "Schima wallichii", nep: "चिलाउने" },
+        { code: "297", sci: "Shorea robusta", nep: "साल" },
+        { code: "298", sci: "Terminalia alata", nep: "अस्ना" },
+        { code: "299", sci: "Trewia nudiflora", nep: "गुटेल" },
+        { code: "300", sci: "Tsuga spp", nep: "हेमलक" },
+        { code: "301", sci: "Miscellaneous Terai-Conifer", nep: "तराईका अन्य कोणधारी प्रजातीहरु" },
+        { code: "302", sci: "Miscellaneous Terai-Broadleaf", nep: "तराईका अन्य चौडापाते प्रजातीहरु" },
+        { code: "303", sci: "Miscellaneous Hill-Conifer", nep: "पहाडका अन्य कोणधारी प्रजातीहरु" },
+        { code: "304", sci: "Miscellaneous Hill-Broad leaf", nep: "पहाडका अन्य चौडापाते प्रजातीहरु" },
+        { code: "305", sci: "Formula(G2H/8PI)", nep: "शुत्र" },
+        { code: "407", sci: "NTFPs", nep: "गैकावपै" }
+    ];
+
+    // Type dropdown values
+    const typeOptions = ["RF", "PF", "TI", "FT", "FE", "BE", "FD", "MD", "MC", "PT", "PL", "PJ", "CJ", "MJ", "NJ", "BJ", "LJ", "H", "bRF", "bH", "ROT1", "Tn"];
+
+    // Populate the VTI dropdown.
+    // The visible option text is the SciName / NepName only (no code shown), so once a value
+    // is chosen the dropdown displays just that descriptive text. The underlying option
+    // value (what gets saved to the record/CSV) is still the numeric code/index.
+    function loadVtiDropdown() {
+        const dropdown = document.getElementById('vti');
+        vtiOptions.forEach(opt => {
+            const option = document.createElement('option');
+            option.value = opt.code;
+            option.textContent = opt.sci + " / " + opt.nep;
+            dropdown.appendChild(option);
+        });
+    }
+
+    // Populate the Type suggestion list (input + datalist: selectable OR freely editable)
+    function loadTypeDropdown() {
+        const dropdown = document.getElementById('typeList');
+        typeOptions.forEach(t => {
+            const option = document.createElement('option');
+            option.value = t;
+            dropdown.appendChild(option);
+        });
+    }
+
+    // Force a text input's value to uppercase as the user types, preserving cursor position
+    function attachUppercase(inputEl) {
+        if (!inputEl) return;
+        inputEl.addEventListener('input', function() {
+            const start = this.selectionStart;
+            const end = this.selectionEnd;
+            this.value = this.value.toUpperCase();
+            if (start !== null && end !== null) this.setSelectionRange(start, end);
+        });
+    }
+
+    // Build a clean, locale-independent "yyyy-mm-dd hh:mm:ss" string (24-hour clock,
+    // zero-padded, no fractional seconds, no comma). This is directly compatible with
+    // Excel/Access datetime parsing, unlike Date.prototype.toLocaleString().
+    function formatDateTime(date) {
+        let yr = date.getFullYear();
+        let mo = String(date.getMonth() + 1).padStart(2, '0');
+        let dy = String(date.getDate()).padStart(2, '0');
+        let hr = String(date.getHours()).padStart(2, '0');
+        let mn = String(date.getMinutes()).padStart(2, '0');
+        let sc = String(date.getSeconds()).padStart(2, '0');
+        return yr + "-" + mo + "-" + dy + " " + hr + ":" + mn + ":" + sc;
+    }
+
+    // Safely parse existing items from local browser memory on page boot
+    try {
+        const storedData = localStorage.getItem('vti_batch_data');
+        if (storedData) {
+            runtimeRecords = JSON.parse(storedData) || [];
+        }
+    } catch (e) {
+        console.error("Could not read local storage records:", e);
+        runtimeRecords = [];
+    }
+
+    // Function to calculate and apply the next increment values
+    function applyAutoIncrements() {
+        let nextIndex = runtimeRecords.length + 1;
+
+        let chhapanField = document.getElementById('chhapan');
+        let tnField = document.getElementById('tn');
+
+        if (chhapanField) chhapanField.value = nextIndex;
+        if (tnField) tnField.value = nextIndex;
+    }
+
+    // ---- Species list and species / VTI check ----
+    const speciesMap = new Map();   // lower-case English name -> { code, name, nep }
+
+    // VTI code a species should use ("" = no check, e.g. firewood codes 7xx)
+    const expectedVti = code => code >= "800" ? "407" : code >= "700" ? "" : code;
+
+    // Species whose English name (or code, or Nepali name) STARTS with what is typed
+    function speciesMatches(text) {
+        const q = text.trim().toLowerCase();
+        return [...speciesMap.values()]
+            .filter(x => x.name.toLowerCase().startsWith(q) || x.code.startsWith(q) || x.nep.startsWith(q))
+            .sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }));
+    }
+
+    function hideDrop() { document.getElementById('sppDrop').style.display = "none"; }
+
+    function showDrop() {
+        const input = document.getElementById('spp'), drop = document.getElementById('sppDrop');
+        const hits = speciesMatches(input.value);
+        drop.textContent = "";
+        hits.forEach(x => {
+            const item = document.createElement('div');
+            item.textContent = x.name + "  (" + x.code + " | " + x.nep + ")";
+            item.style.cssText = "padding:8px; font-size:13px; border-bottom:1px solid #eee; cursor:pointer;";
+            item.onclick = () => { input.value = x.name; hideDrop(); input.blur(); autoVti(); };
+            drop.appendChild(item);
+        });
+        drop.style.display = hits.length ? "block" : "none";
+        drop.scrollTop = 0;
+    }
+
+    document.getElementById('sppDrop').addEventListener('mousedown', e => e.preventDefault());
+    ['focus', 'input'].forEach(ev => document.getElementById('spp').addEventListener(ev, showDrop));
+    document.getElementById('spp').addEventListener('blur', () => setTimeout(() => {
+        if (document.activeElement !== document.getElementById('spp')) { hideDrop(); showSpecies(); }
+    }, 200));
+
+    // Species typed by the user (not in species.txt), remembered on this device
+    let customSpecies = {};
+    try { customSpecies = JSON.parse(localStorage.getItem('vti_custom_species')) || {}; } catch (e) {}
+
+    const validCode = c => ["301", "302", "303", "304"].includes(c);   // codes allowed for a new species
+
+    function currentSpecies() {
+        const name = document.getElementById('spp').value.trim(), key = name.toLowerCase();
+        const listed = speciesMap.get(key), box = document.getElementById('sppCode');
+        if (box.dataset.for !== key) {   // another species: show its remembered code, if any
+            box.dataset.for = key;
+            box.value = customSpecies[key] ? customSpecies[key].code : "";
+        }
+        return { name, key, listed, code: listed ? listed.code : box.value.trim() };
+    }
+
+    function speciesWarning() {
+        const { name, listed, code } = currentSpecies(), vti = document.getElementById('vti').value;
+        if (!name) return "";
+        if (!speciesMap.size) return "Species list has not loaded. Open the form from its web link.";
+        if (!listed && !validCode(code)) return name + " is not in Species list. Select its code (301-304).";
+        const want = expectedVti(code);
+        if (vti && want && vti !== want) return "VTI mismatch: " + name + " has code " + code + ", but VTI " + vti + " is selected. Select VTI " + want + ".";
+        return "";
+    }
+
+    function showSpecies() {
+        const { name, listed } = currentSpecies();
+        const typing = !listed && document.activeElement === document.getElementById('spp') && speciesMatches(name).length > 0;
+        document.getElementById('sppInfo').textContent = listed ? listed.code + " | " + listed.nep : "";
+        document.getElementById('sppCodeWrap').style.display = name && !listed && !typing && speciesMap.size ? "block" : "none";
+        const warn = typing ? "" : speciesWarning();
+        document.getElementById('sppWarn').textContent = warn ? "⚠️ " + warn : "";
+    }
+
+    // Select the VTI that belongs to the species code (the user can still change it)
+    function autoVti() {
+        const { name, listed, code } = currentSpecies(), sel = document.getElementById('vti');
+        const want = name && (listed || validCode(code)) ? expectedVti(code) : "";
+        if (want && [...sel.options].some(o => o.value === want)) sel.value = want;
+        showVolumes();
+    }
+
+    function rememberSpecies() {
+        const { name, key, listed, code } = currentSpecies();
+        if (!name || listed) return;
+        customSpecies[key] = { code, name };
+        try { localStorage.setItem('vti_custom_species', JSON.stringify(customSpecies)); } catch (e) {}
+    }
+
+    // If a code or Nepali name that fits only one species is typed, switch to the English name
+    function toEnglishSpecies() {
+        const el = document.getElementById('spp'), t = el.value.trim();
+        const exact = speciesMap.get(t.toLowerCase());
+        if (exact) el.value = exact.name;
+        else {
+            const hits = [...speciesMap.values()].filter(x => x.code === t || x.nep === t);
+            if (hits.length === 1) el.value = hits[0].name;
+        }
+        if (el.value !== t) autoVti();   // keep a VTI the user picked, unless the name changed
+        else showSpecies();
+    }
+    document.getElementById('spp').addEventListener('change', toEnglishSpecies);
+    ['spp', 'sppCode'].forEach(id => document.getElementById(id).addEventListener('input', autoVti));
+    document.getElementById('vti').addEventListener('input', showSpecies);
+
+    // Backup copy of species.txt, used only when the file cannot be read
+    const builtInSpecies = "280\tFir\t\tफर\n280\tTalispatra\tतालीसपत्र\n280\tThingreSalla\tठिङग्रे सल्ला\n281\tKhair\t\tखयर\n282\tKarma\t\tकर्मा\n283\tRatoSiris\tरातो सिरिस\n283\tSetoSiris\tसेतो सिरिस\n283\tSiris\t\tसिरिस\n284\tUtish\t\tउत्तिस\n285\tBanjhi\t\tबाँझी/धौटी\n286\tSimal\t\tसिमल\n287\tTooni\t\tटुनी\n288\tnSissoo\t\tप्राकृतिक सिसौ\n288\tSissoo\t\tवृक्षारोपण सिसौ\n289\tJamun\t\tजामुन\n290\tBhudkul\t\tभुडकुल\n291\tBotdhairo\tबोटधगेरो\n292\tChanp\t\tचाँप\n293\tKhoteSalla\tखोटे सल्ला\n294\tGobreSalla\tगोब्रे सल्ला\n295\tKhashru\t\tखस्रु\n296\tChilaune\tचिलाउने/निन्यु\n297\tSal\t\tसाल\n298\tAsna\t\tअस्ना\n299\tGutel\t\tगुटेल\n300\tHemlok\t\tहेमलक\n301\tOther (TC)\tअन्य (तको)\n302\tAmba\t\tअम्बा\n302\tAnap\t\tआँप\n302\tBabul\t\tबबुर/बबुल\n302\tBakaino\t\tबकाईनो\n302\tBar\t\tबर\n302\tBarro\t\tबर्रो\n302\tBel\t\tबेल\n302\tBhalayo\t\tभलायो\n302\tBijaysal\tविजयसाल\n302\tBirendraphul\tबिरेन्द्र फुल\n302\tBori\t\tबोरी\n302\tCacia\t\tक्यासिया सियामिया\n302\tDabdabe\t\tदबदबे\n302\tGajar\t\tगजर\n302\tGoldmohar\tगोल्डमोहर\n302\tHaluwabed\tहलुवाबेद\n302\tHarro\t\tहर्रो\n302\tImili\t\tईमिली\n302\tIpil\t\tईपिलईपिल\n302\tJingad\t\tजिङगड\n302\tKadam\t\tकदम\n302\tKadauli\t\tकडौली\n302\tKagiyo\t\tकाँगियो\n302\tKajrauta\tकजरौटा\n302\tKapok\t\tकपोक\n302\tKareli\t\tकरेली\n302\tKatahar\t\tकटहर\n302\tKatoj\t\tकटोज\n302\tKharuka\t\tखरुका\n302\tKhirro\t\tखिर्रो\n302\tKumbi\t\tकुम्बी\n302\tKusum\t\tकुसुम\n302\tKyamun\t\tक्यामुन\n302\tLaharepipal\tलहरे पिपल\n302\tLichi\t\tलिची\n302\tMasala\t\tमसला\n302\tMauwa\t\tमौवा (त)\n302\tNeem\t\tनीम\n302\tOther (TB)\tअन्य (तचौ)\n302\tPanjan\t\tपाजन\n302\tPayar\t\tप्यार\n302\tPhaldu\t\tफल्दु\n302\tPhared\t\tफरेद\n302\tPhorsa\t\tफोर्सा\n302\tPipal\t\tपिपल\n302\tPoplar\t\tपोपलार\n302\tRajbriksha\tराजबृक्ष\n302\tRitha\t\tरिठा\n302\tSafeda\t\tसफेदा\n302\tSami\t\tसमी\n302\tSandan \t\tसाँदन\n302\tSatisal\t\tसतिसाल\n302\tSigane\t\tसिगाने\n302\tSindure\t\tसिन्दुरे\n302\tSitalchini\tसितलचिनी\n302\tSunkaulo\tसुनकाउलो\n302\tTanki\t\tटाँकी\n302\tTatari\t\tटाँटरी\n302\tTeak\t\tसागवान\n302\tTendu\t\tतेजु\n302\tTikul\t\tटिकुल\n302\tTilka\t\tतिल्का\n302\tTimilo\t\tतिमिलो\n302\tTite\t\tतिते\n303\tDeodar\t\tदेवदार\n303\tOther (HC)\tअन्य (पको)\n303\tPateSallo\tपाटे सल्ला\n303\tSpruce\t\tस्प्रुस\n304\tChiuri\t\tचिउरी\n304\tDar\t\tदार\n304\tGamhari\t\tगम्हारी\n304\tGithi\t\tगिठी\n304\tKabhro\t\tकाभ्रो\n304\tKafal\t\tकाफल\n304\tKatus\t\tकटुस\n304\tKhanayo\t\tखनायो\n304\tKhanyu\t\tखन्यु\n304\tKoiralo\t\tकोईरालो\n304\tKutmiro\t\tकुटमिरो\n304\tLakuri\t\tलाँकुरी\n304\tLapsi\t\tलप्सी\n304\tMahuwa\t\tमहुवा (प)\n304\tMalagedi\tमालागेडी\n304\tMel\t\tमेल\n304\tMolato\t\tमोलाटो\n304\tOkhar \t\tओखर\n304\tOther (HB)\tअन्य (पचौ)\n304\tPaiyu\t\tपैयु\n304\tRaich\t\tरईच\n304\tSaur\t\tसौर\n304\tShrikhanda\tश्रीखण्ड/स्वेत चन्दन\n701\tFw\t\tदाउरा\n702\tFwM\t\tसाल अन्य मिश्रित दाउरा\n703\tFwO\t\tअन्य दाउरा\n704\tFwSal\t\tसाल दाउरा\n705\tFwSisTeak\tसिसौ-टिक दाउरा\n706\tFwSis\t\tसिसौ दाउरा\n707\tFwTeak\t\tटिक दाउरा\n801\tbDalchini\tदालचिनी बोक्रा\n802\tbKaulo\t\tकाउलो बोक्रा\n803\tfKalikath\tकालिकाठ फल\n804\tfMalagedi\tमालागेडी फल\n805\tfRitha\t\tरिठ फल\n806\tfTigedi\t\tतिगेडी फल\n807\tfTimur\t\tटिमुर फल\n808\tlTejpat\t\tतेजपात\n809\trKhair\t\tखयर जरा\n810\tvGurjo\t\tगुर्जो लहरा\n811\thChiraito\tचिराईतो\n812\tbChutro\t\tचुत्रो बोक्रा";
+
+    // Fetch species.txt and populate the datalist so the Species field can be
+    // either typed freely OR chosen from the suggested list. Also auto-retains
+    // the last used species as a starting value for convenience.
+    function loadSpeciesAndRetainChoice() {
+        fetch('species.txt')
+            .then(response => {
+                if (!response.ok) throw new Error('File not found');
+                return response.text();
+            })
+            .then(text => {
+                try { localStorage.setItem('vti_species_txt', text); } catch (e) {}
+                return text;
+            })
+            .catch(error => {   // could not fetch: use the last copy
+                const copy = localStorage.getItem('vti_species_txt');
+                return copy || builtInSpecies;
+            })
+            .then(textData => {
+                const dropdown = document.getElementById('sppList');
+                dropdown.innerHTML = '';
+
+                // species.txt columns (tab separated): Code, Species, Nepali
+                speciesMap.clear();
+                const addSpecies = source => source.split(/\r?\n/).forEach(line => {
+                    const m = line.trim().match(/^(\d{3})\s+(.+?)(?:\t+|\s{2,}|\s+(?=[\u0900-\u097F])|$)(.*)$/);
+                    if (!m) return;
+                    const code = m[1], name = m[2].trim(), nep = m[3].trim();
+                    speciesMap.set(name.toLowerCase(), { code, name, nep });
+                    const option = document.createElement('option');
+                    option.value = name;                   // saved value: English name
+                    option.label = code + " | " + nep;     // shown in the list
+                    dropdown.appendChild(option);
+                });
+                addSpecies(textData);
+                if (!speciesMap.size) addSpecies(builtInSpecies);   // file unreadable
+                document.getElementById('spp').placeholder = "Type species (" + speciesMap.size + " in list)";
+
+                // suggestions in English name order
+                [...dropdown.options].sort((x, y) => x.value.localeCompare(y.value, 'en', { sensitivity: 'base' }))
+                    .forEach(o => dropdown.appendChild(o));
+
+                if (runtimeRecords && runtimeRecords.length > 0) {
+                    const lastRecord = runtimeRecords[runtimeRecords.length - 1];
+                    if (lastRecord.Spp) {
+                        const sppInput = document.getElementById('spp');
+                        if (sppInput) sppInput.value = lastRecord.Spp;
+                    }
+                }
+                if (document.getElementById('vti').value) showSpecies(); else autoVti();
+            })
+            .catch(error => {
+                console.error("Error reading species.txt:", error);
+                const sppInput = document.getElementById('spp');
+                if (sppInput) sppInput.placeholder = "⚠️ Could not load list — type manually";
+            });
+    }
+
+    // Capture device GPS coordinates (Android/Chrome geolocation) into the GPS field.
+    // The field is NOT readonly, so the user can also type/edit the value manually.
+    function captureGPS() {
+        const gpsField = document.getElementById('gps');
+        const btn = document.getElementById('gpsBtn');
+
+        if (!navigator.geolocation) {
+            alert("⚠️ GPS is not supported on this device/browser.");
+            return;
+        }
+
+        btn.disabled = true;
+        const originalLabel = btn.innerText;
+        btn.innerText = "⏳";
+
+        navigator.geolocation.getCurrentPosition(
+            function(position) {
+                const lat = position.coords.latitude.toFixed(6);
+                const lon = position.coords.longitude.toFixed(6);
+                gpsField.value = lat + ", " + lon;
+                btn.disabled = false;
+                btn.innerText = originalLabel;
+            },
+            function(error) {
+                alert("⚠️ Could not get GPS location: " + error.message + "\n\nMake sure location access is allowed for this page.");
+                btn.disabled = false;
+                btn.innerText = originalLabel;
+            },
+            { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 }
+        );
+    }
+
+    // Helper: build the standard photo filename for a record (forest-Chhapan-Timestamp.ext), timestamp = yyyymmddhhmmss
+    function buildPhotoFilename(file) {
+        let originalName = file.name;
+        let dotIndex = originalName.lastIndexOf('.');
+        let ext = dotIndex >= 0 ? originalName.substring(dotIndex).toLowerCase() : "";
+        if (!ext || ext.length > 5) ext = ".jpg";
+
+        let forestRaw = document.getElementById('forest') ? document.getElementById('forest').value.trim().toLowerCase() : 'forest';
+        let forestClean = forestRaw.replace(/[^a-z0-9]/g, '');
+        if (!forestClean) forestClean = 'forest';
+
+        let chhapanValue = document.getElementById('chhapan') ? document.getElementById('chhapan').value : '1';
+
+        let now = new Date();
+        let yr = String(now.getFullYear());
+        let mo = String(now.getMonth() + 1).padStart(2, '0');
+        let dy = String(now.getDate()).padStart(2, '0');
+        let hr = String(now.getHours()).padStart(2, '0');
+        let mn = String(now.getMinutes()).padStart(2, '0');
+        let sc = String(now.getSeconds()).padStart(2, '0');
+        let compactTime = yr + mo + dy + hr + mn + sc;
+
+        return forestClean + "-" + chhapanValue + "-" + compactTime + ext;
+    }
+
+    // Helper: trigger an actual download of the photo file to the device, using the standard filename
+    function savePhotoToDevice(file, filename) {
+        try {
+            let objectUrl = URL.createObjectURL(file);
+            let link = document.createElement("a");
+            link.href = objectUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            // Revoke shortly after to free memory, once the browser has started the download
+            setTimeout(() => URL.revokeObjectURL(objectUrl), 2000);
+        } catch (e) {
+            console.error("Could not save photo to device:", e);
+        }
+    }
+
+    // ChDate is kept as text in YYYY/MM/DD form. Accepts 2083/7/19, 2083-07-19, 2083.07.19, 20830719
+    // and Devanagari digits, with an optional trailing q. Returns "" if the value is not a valid date.
+    function formatChDate(value) {
+        let str = String(value || '').trim().replace(/[०-९]/g, c => c.charCodeAt(0) - 0x0966);
+        const q = /q$/i.test(str) ? 'q' : '';
+        if (q) str = str.slice(0, -1).trim();
+        const m = str.match(/^(\d{4})[\/\-. ](\d{1,2})[\/\-. ](\d{1,2})$/) || str.match(/^(\d{4})(\d{2})(\d{2})$/);
+        if (!m || +m[2] < 1 || +m[2] > 12 || +m[3] < 1 || +m[3] > 32) return '';
+        return m[1] + '/' + m[2].padStart(2, '0') + '/' + m[3].padStart(2, '0') + q;
+    }
+
+    // ChDate typing mask: only YYYY/MM/DD with an optional q can be entered
+    function maskChDate(value) {
+        let d = '', q = '';
+        for (const c of value.replace(/[०-९]/g, x => x.charCodeAt(0) - 0x0966)) {
+            const n = d.length;
+            if (/\d/.test(c)) {
+                if ((n === 4 && c > '1') || (n === 6 && c > '3')) d += '0' + c;
+                else if (n === 5 && (d[4] === '1' ? c > '2' : c === '0')) continue;
+                else if (n === 7 && ((d[6] === '3' && c > '2') || (d[6] === '0' && c === '0'))) continue;
+                else if (n < 8) d += c;
+            } else if (/[\/\-. ]/.test(c)) {
+                // "2083/1/" becomes "2083/01/"
+                if ((n === 5 || n === 7) && d[n - 1] !== '0') d = d.slice(0, -1) + '0' + d[n - 1];
+            } else if (/q/i.test(c) && n === 8) {
+                q = 'q';
+            }
+        }
+        let out = d.slice(0, 4);
+        if (d.length >= 4) out += '/' + d.slice(4, 6);
+        if (d.length >= 6) out += '/' + d.slice(6, 8);
+        return out + q;
+    }
+    document.getElementById('chdate').addEventListener('input', function (e) {
+        // leave deletions alone so backspace works; Save still checks the full format
+        if (!(e.inputType || '').startsWith('delete')) this.value = maskChDate(this.value);
+    });
+
+    // Fiscal Year typing mask: YYYY/YYY, e.g. 2083/084
+    function maskFYear(value) {
+        const d = value.replace(/[०-९]/g, x => x.charCodeAt(0) - 0x0966).replace(/\D/g, '').slice(0, 7);
+        return d.length >= 4 ? d.slice(0, 4) + '/' + d.slice(4) : d;
+    }
+    // The second part must be the next year: 2083/084
+    function isValidFYear(value) {
+        const m = /^(\d{4})\/(\d{3})$/.exec(value);
+        return !!m && (+m[1] + 1) % 1000 === +m[2];
+    }
+    document.getElementById('fyear').addEventListener('input', function (e) {
+        if (!(e.inputType || '').startsWith('delete')) this.value = maskFYear(this.value);
+    });
+
+    // CSV field escaping helper (handles embedded quotes/commas/newlines)
+    function csvEscape(value) {
+        let str = (value === undefined || value === null) ? '' : String(value);
+        return '"' + str.replace(/"/g, '""') + '"';
+    }
+
+    // Refill the batch fields from the last saved record (or last exported batch) after reopening
+    function restoreBatchFields() {
+        const recs = reportRecords(), last = recs[recs.length - 1];
+        if (!last) return;
+        [["forest", "Forest"], ["chdate", "ChDate"], ["fyear", "FYear"], ["hammer", "Hammer"], ["plot", "Plot"], ["type", "Type"]]
+            .forEach(([id, k]) => document.getElementById(id).value = last[k] || "");
+    }
+
+    // Window Onload: populate species list, refresh preview/counter
+    window.onload = function() {
+        loadSpeciesAndRetainChoice();
+        loadVtiDropdown();
+        loadTypeDropdown();
+        attachUppercase(document.getElementById('forest'));
+        attachUppercase(document.getElementById('plot'));
+        attachUppercase(document.getElementById('hammer'));
+        const gpsBtn = document.getElementById('gpsBtn');
+        if (gpsBtn) gpsBtn.addEventListener('click', captureGPS);
+        if (runtimeRecords && runtimeRecords.length > 0) {
+            updateCounter();
+                    }
+        renderList();
+        applyAutoIncrements();
+        restoreBatchFields();
+    };
+
+    // ---- Saved records list and editing ----
+    let editIndex = -1;   // record being edited, -1 = new entry
+    let draft = null;     // new-entry values, put back after editing
+    const formIds = headers.filter(h => h !== 'cTstamp' && h !== 'PhotoLink').map(h => h.toLowerCase());
+
+    function renderList() {
+        const box = document.getElementById('dataPreview');
+        box.textContent = runtimeRecords.length ? "" : "No data saved in this batch yet.";
+        for (let i = runtimeRecords.length - 1; i >= 0; i--) {   // newest first
+            const r = runtimeRecords[i];
+            const item = document.createElement('button');
+            item.type = "button";
+            item.style.cssText = "display:block; width:100%; text-align:left; font:inherit; padding:5px; margin-bottom:2px; border:1px solid #ddd; border-radius:3px; cursor:pointer; color:#000; background:" + (i === editIndex ? "#ffe0b2" : "#fff");
+            item.textContent = "✏️ Chhapan: " + r.Chhapan + " | Plot: " + r.Plot + " | " + r.Spp + " | G " + r.Girth + " | Ht " + r.Ht + " | Cls " + r.Cls;
+            item.onclick = () => startEdit(i);
+            box.appendChild(item);
+        }
+    }
+
+    function fillForm(values) {
+        formIds.forEach(id => document.getElementById(id).value = values[id] || "");
+        document.getElementById('photoFile').value = "";
+        showVolumes();
+    }
+
+    function startEdit(i) {
+        if (editIndex < 0) {
+            if (document.getElementById('photoFile').value) {
+                alert("⚠️ Save the current record first, or remove its photo.");
+                return;
+            }
+            draft = {};
+            formIds.forEach(id => draft[id] = document.getElementById(id).value);
+        }
+        editIndex = i;
+        const values = {};
+        headers.forEach(h => values[h.toLowerCase()] = runtimeRecords[i][h]);
+        fillForm(values);
+        document.getElementById('saveBtn').textContent = "✅ Update Record";
+        document.getElementById('cancelEditBtn').style.display = "block";
+        renderList();
+        document.getElementById('forestForm').scrollIntoView({ behavior: "smooth" });
+    }
+
+    function endEdit() {
+        editIndex = -1;
+        fillForm(draft);
+        document.getElementById('saveBtn').textContent = "💾 Save Record";
+        document.getElementById('cancelEditBtn').style.display = "none";
+        renderList();
+    }
+    document.getElementById('cancelEditBtn').onclick = endEdit;
+
+    // 3. Save Record Button Functionality (with custom validation)
+    document.getElementById('saveBtn').onclick = function() {
+        const requiredFields = [
+            { id: 'forest', name: 'Forest' },
+            { id: 'chdate', name: 'ChDate' },
+            { id: 'fyear', name: 'Fiscal Year' },
+            { id: 'hammer', name: 'Hammer' },
+            { id: 'plot', name: 'Plot' },
+            { id: 'chhapan', name: 'Chhapan' },
+            { id: 'spp', name: 'Species' },
+            { id: 'girth', name: 'Girth' },
+            { id: 'ht', name: 'Ht' },
+            { id: 'cls', name: 'Cls' },
+            { id: 'type', name: 'Type' },
+            { id: 'vti', name: 'VTI' }
+        ];
+
+        for (let i = 0; i < requiredFields.length; i++) {
+            let field = document.getElementById(requiredFields[i].id);
+            if (!field || !field.value.toString().trim()) {
+                alert("⚠️ Please enter the " + requiredFields[i].name + " field!");
+                if (field) field.focus();
+                return;
+            }
+        }
+
+        for (const [id, name] of [['chhapan', 'Chhapan'], ['girth', 'Girth'], ['ht', 'Ht']]) {
+            const el = document.getElementById(id);
+            if (!(Number(el.value) > 0)) {
+                alert("⚠️ " + name + " must be more than 0.");
+                el.focus();
+                return;
+            }
+        }
+
+        for (const [id, name, max] of [['girth', 'Girth', 300], ['ht', 'Ht', 35]]) {
+            const el = document.getElementById(id);
+            if (Number(el.value) > max) {
+                alert("⚠️ " + name + " must be " + max + " or less.");
+                el.focus();
+                return;
+            }
+        }
+
+        if (![1, 2, 3, 4].includes(Number(document.getElementById('cls').value))) {
+            alert("⚠️ Cls must be 1, 2, 3 or 4.");
+            document.getElementById('cls').focus();
+            return;
+        }
+
+        toEnglishSpecies();
+        const sppProblem = speciesWarning();
+        if (sppProblem) {   // never save a mismatch
+            alert("⚠️ " + sppProblem);
+            document.getElementById(currentSpecies().listed || validCode(currentSpecies().code) ? 'vti' : 'sppCode').focus();
+            return;
+        }
+
+        const fyEl = document.getElementById('fyear');
+        if (!isValidFYear(fyEl.value.trim())) {
+            alert("⚠️ Enter Fiscal Year like 2083/084");
+            fyEl.focus();
+            return;
+        }
+
+        const chDateEl = document.getElementById('chdate');
+        const chDate = formatChDate(chDateEl.value);
+        if (!chDate) {
+            alert("⚠️ Enter ChDate like 2083/07/19 or 2083/07/19q");
+            chDateEl.focus();
+            return;
+        }
+        chDateEl.value = chDate;
+
+        // Handle photo: compute filename once, save actual file to device, reuse the name in the record
+        const old = editIndex >= 0 ? runtimeRecords[editIndex] : null;
+        let photoFilename = old ? old.PhotoLink : "";
+        let fileInput = document.getElementById('photoFile');
+        if (fileInput && fileInput.files && fileInput.files.length > 0) {
+            let file = fileInput.files[0];
+            photoFilename = buildPhotoFilename(file);
+            savePhotoToDevice(file, photoFilename);
+        }
+
+        // --- ACTUAL SAVE LOGIC ---
+        let newRecord = {};
+        headers.forEach(h => {
+            let elId = h.toLowerCase();
+
+            if (h === 'PhotoLink') {
+                newRecord[h] = photoFilename;
+            } else if (elId === 'ctstamp') {
+                newRecord[h] = old ? old.cTstamp : formatDateTime(new Date());
+            } else {
+                let element = document.getElementById(elId);
+                newRecord[h] = element ? element.value.trim() : "";
+            }
+        });
+
+        Object.assign(newRecord, computeVolumes(newRecord));
+        if (old) runtimeRecords[editIndex] = newRecord;
+        else runtimeRecords.push(newRecord);
+
+        rememberSpecies();
+
+        try {
+            localStorage.setItem('vti_batch_data', JSON.stringify(runtimeRecords));
+        } catch (e) {
+            console.error("Local storage update error", e);
+        }
+
+        updateCounter();
+
+        
+        if (old) {   // back to the entry that was in progress
+            endEdit();
+            return;
+        }
+        renderList();
+
+        // Clear ONLY the per-tree changing values (keep Forest/ChDate/FYear/Hammer/Plot/Type as carried-over batch context)
+        const clearTargets = ['gps', 'girth', 'ht', 'cls', 're', 'vti', 'photoFile'];
+        clearTargets.forEach(id => {
+            let inputEl = document.getElementById(id);
+            if (inputEl) inputEl.value = "";
+        });
+
+        applyAutoIncrements();
+        autoVti();   // same species is kept, so select its VTI again
+
+        let nextFocus = document.getElementById('girth');
+        if (nextFocus) nextFocus.focus();
+    };
+
+    // 4. Export CSV button mapping framework with dynamic CutD_Forest_DateTime naming (timestamp = yyyyMMddHHmmss)
+    document.getElementById('exportBtn').onclick = function() {
+        if (runtimeRecords.length === 0) {
+            alert("⚠️ No records found to export!");
+            return;
+        }
+        if (editIndex >= 0) {
+            alert("⚠️ Update or cancel the record you are editing first.");
+            return;
+        }
+
+        let clearMemory = confirm("📥 Export Data Batch?\n\nClicking OK will export your CSV file and safely CLEAR all temporary data from your browser memory.");
+
+        if (!clearMemory) {
+            return;
+        }
+
+        let today = new Date();
+        let year = today.getFullYear();
+        let month = String(today.getMonth() + 1).padStart(2, '0');
+        let day = String(today.getDate()).padStart(2, '0');
+
+        let hours = String(today.getHours()).padStart(2, '0');
+        let minutes = String(today.getMinutes()).padStart(2, '0');
+        let seconds = String(today.getSeconds()).padStart(2, '0');
+
+        // Derive a clean forest token from the current Forest field (falls back to the
+        // most recent saved record's Forest value if the field is currently empty)
+        let forestRaw = document.getElementById('forest') ? document.getElementById('forest').value.trim().toLowerCase() : '';
+        if (!forestRaw && runtimeRecords.length > 0 && runtimeRecords[runtimeRecords.length - 1].Forest) {
+            forestRaw = runtimeRecords[runtimeRecords.length - 1].Forest.trim().toLowerCase();
+        }
+        let forestClean = forestRaw.replace(/[^a-z0-9]/g, '');
+        if (!forestClean) forestClean = 'forest';
+
+        let dynamicFileName = "CutD_" + forestClean + "_" + year + month + day + hours + minutes + seconds + ".csv";
+
+        // Properly escaped CSV (handles embedded quotes/commas/newlines in any field)
+        const allHeaders = headers;
+        let csvContent = allHeaders.map(csvEscape).join(",") + "\r\n"
+            + runtimeRecords.map(r => Object.assign({}, r, computeVolumes(r), { ChDate: formatChDate(r.ChDate) || r.ChDate })).map(r => allHeaders.map(h => csvEscape(r[h])).join(",")).join("\r\n");
+
+        // Use a Blob + object URL instead of a data: URI:
+        // - avoids "#" in any field (e.g. remarks) silently truncating the download
+        // - more reliable download behavior on Android/mobile browsers
+        // A leading UTF-8 BOM is included so Excel correctly displays Devanagari (Nepali) text
+        // instead of showing garbled characters.
+        let bom = "\uFEFF";
+        let blob = new Blob([bom + csvContent], { type: "text/csv;charset=utf-8;" });
+        let blobUrl = URL.createObjectURL(blob);
+
+        let link = document.createElement("a");
+        link.setAttribute("href", blobUrl);
+        link.setAttribute("download", dynamicFileName);
+        document.body.appendChild(link);
+        link.click();
+        document.body.removeChild(link);
+        setTimeout(() => URL.revokeObjectURL(blobUrl), 2000);
+
+        try { localStorage.setItem('vti_last_batch', JSON.stringify(runtimeRecords)); } catch (e) {}
+        runtimeRecords = [];
+        localStorage.removeItem('vti_batch_data');
+
+        updateCounter();
+        renderList();
+
+        applyAutoIncrements();
+
+        setTimeout(function() {
+            alert("🧹 Batch exported and temporary cache memory successfully cleared!");
+        }, 300);
+    };
+
+
+    // ---- छपान report ----
+    const repCols = ["प्रजाती", "प्लट", "छपान नम्बर", "रुख नम्बर", "स्थानाङ्क (Lat, Lon)", "गोलाई", "उचाई", "क्लास", "प्रकार", "कै", "काठ", "दाउरा"];
+    const repInfoIds = ["repOffice", "repForest", "repBy1", "repBy2", "repBy3"];
+    let repData = [];
+
+    // Nepali digits for the on-screen / printed report
+    const npNum = t => String(t === undefined ? "" : t).replace(/[0-9]/g, d => "०१२३४५६७८९"[d]);
+    // Hammer mark, e.g. BB185KA -> ववि१८५का
+    const npHammer = t => npNum(String(t).toUpperCase().replace(/BB/g, "ववि").replace(/KHA/g, "खा").replace(/KA/g, "का").replace(/GHA/g, "घा").replace(/GA/g, "गा"));
+
+    // On screen and in print, कै (index 9) goes to the right end; CSV order is unchanged
+    const remarksLast = c => c.slice(0, 9).concat(c.slice(10), c[9]);
+
+    // Nepali species name from species.txt; the typed name if it is not listed
+    const npSpecies = t => (speciesMap.get(String(t || "").trim().toLowerCase()) || {}).nep || t;
+
+    function reportRecords() {
+        if (runtimeRecords.length) return runtimeRecords;
+        try { return JSON.parse(localStorage.getItem('vti_last_batch')) || []; } catch (e) { return []; }
+    }
+
+    // Species x Class summary: trees, timber (Vn) and firewood (Fw)
+    function summaryHtml(recs, esc) {
+        const rows = new Map();
+        const blank = () => [0, 1, 2, 3, 4].map(() => ({ n: 0, vn: 0, fw: 0 }));   // [0] = total, [1..4] = class
+        const grand = blank();
+        recs.forEach(r => {
+            const name = String(r.Spp || "").trim(), key = name.toLowerCase();
+            if (!rows.has(key)) rows.set(key, { name: name, cells: blank() });
+            const v = computeVolumes(r);
+            [rows.get(key).cells, grand].forEach(cells => [0, Number(r.Cls)].forEach(i => {
+                if (!cells[i]) return;
+                cells[i].n++;
+                cells[i].vn += Number(v.Vn) || 0;
+                cells[i].fw += Number(v.Fw) || 0;
+            }));
+        });
+        const vals = c => c.n ? [c.n, c.vn.toFixed(2), c.fw.toFixed(2)] : ["", "", ""];
+        const tr = (name, cells, cls) => "<tr class='" + cls + "'>" +
+            [name].concat(...[1, 2, 3, 4, 0].map(i => vals(cells[i]))).map((x, i) => "<td>" + esc(i ? npNum(x) : x) + (i === 15 && cls === "sum-total" ? "\n(" + npNum((cells[0].fw / 333.33).toFixed(2)) + " चट्टा)" : "") + "</td>").join("") + "</tr>";
+        const sub = "<th>रुख</th><th>काठ</th><th>दाउरा</th>";
+        return "<thead><tr><th rowspan='2'>प्रजाती</th>" + [1, 2, 3, 4].map(c => "<th colspan='3'>क्लास " + npNum(c) + "</th>").join("") +
+            "<th rowspan='2'>जम्मा रुख</th><th rowspan='2'>जम्मा काठ</th><th rowspan='2'>जम्मा दाउरा</th></tr>" +
+            "<tr>" + sub.repeat(4) + "</tr></thead><tbody>" +
+            [...rows.values()].sort((a, b) => a.name.localeCompare(b.name)).map(x => tr(npSpecies(x.name), x.cells, "")).join("") +
+            tr("कुल जम्मा", grand, "sum-total") + "</tbody>";
+    }
+
+    document.getElementById('reportBtn').onclick = function() {
+        const recs = reportRecords();
+        if (!recs.length) { alert("⚠️ No records for a report."); return; }
+        const uniq = k => [...new Set(recs.map(r => r[k]).filter(Boolean))].join(", ");
+        [["repCode", "Forest"], ["repHammer", "Hammer"], ["repDate", "ChDate"], ["repFy", "FYear"]]
+            .forEach(([id, k]) => document.getElementById(id).textContent = uniq(k));
+
+        // Header shows ChDate without q; the report CSV keeps the date as saved
+        const dateEl = document.getElementById('repDate');
+        dateEl.dataset.csv = uniq("ChDate");
+        dateEl.textContent = [...new Set(recs.map(r => (r.ChDate || '').replace(/\s*q\s*$/i, '')).filter(Boolean))].join(", ");
+
+        // QG = records with q, H = records without q; both present means mixed formulas
+        const qg = recs.filter(r => /q\s*$/i.test(r.ChDate || '')).length, h = recs.length - qg;
+        document.getElementById('repQ').textContent = qg + "|" + h;
+        document.getElementById('repErr').textContent = qg > 0 && h > 0 ? "⚠️ Formula error" : "";
+
+        let vn = 0, fw = 0;
+        repData = recs.map(r => {
+            const v = computeVolumes(r);
+            vn += Number(v.Vn) || 0;
+            fw += Number(v.Fw) || 0;
+            return [r.Spp, r.Plot, r.Chhapan, r.TN, r.GPS, r.Girth, r.Ht, r.Cls, r.Type, r.Re, v.Vn, v.Fw];
+        });
+        repData.push(["जम्मा", "", "", recs.length, "", "", "", "", "", "", vn.toFixed(2), fw.toFixed(2)]);
+        repData.push(["दाउरा चट्टा", "", "", "", "", "", "", "", "", "", "", (fw / 333.33).toFixed(2)]);
+
+        document.getElementById('repVn').textContent = vn.toFixed(2);
+        document.getElementById('repFw').textContent = fw.toFixed(2);
+        document.getElementById('repFc').textContent = (fw / 333.33).toFixed(2);
+
+        // Keep English values for the CSV, then show Nepali on screen (code stays English)
+        ["repHammer", "repFy"].forEach(id => { const el = document.getElementById(id); el.dataset.csv = el.textContent; });
+        const hammerEl = document.getElementById('repHammer');
+        hammerEl.textContent = npHammer(hammerEl.dataset.csv);
+        ["repDate", "repFy", "repQ", "repVn", "repFw", "repFc"].forEach(id => { const el = document.getElementById(id); el.textContent = npNum(el.textContent); });
+
+        const esc = t => String(t === undefined ? "" : t).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+        const row = (cells, tag) => "<tr>" + cells.map(c => "<" + tag + ">" + esc(c) + "</" + tag + ">").join("") + "</tr>";
+        document.getElementById('repTable').innerHTML =
+            "<thead>" + row(remarksLast(repCols), "th") + "</thead><tbody>" + repData.slice(0, -2).sort((x, y) => Number(x[2]) - Number(y[2])).map(c => row(remarksLast(c.map((x, i) => i === 0 ? npSpecies(x) : i === 1 || i === 4 ? x : npNum(x))), "td")).join("") + "</tbody>";
+
+        document.getElementById('sumTable').innerHTML = summaryHtml(recs, esc);
+
+        try {
+            const saved = JSON.parse(localStorage.getItem('vti_report_info')) || {};
+            repInfoIds.forEach(id => document.getElementById(id).value = saved[id] || "");
+        } catch (e) {}
+        // Species used in this report that are not in species.txt
+        const added = new Map();
+        if (speciesMap.size) reportRecords().forEach(r => {
+            const name = String(r.Spp || "").trim(), key = name.toLowerCase();
+            if (name && !speciesMap.has(key)) added.set(key, name + (customSpecies[key] ? " (" + customSpecies[key].code + ")" : ""));
+        });
+        document.getElementById('repNew').textContent = added.size ? "नयाँ थपिएका प्रजातीहरु\n" + [...added.values()].join(", ") : "";
+
+        document.getElementById('report').style.display = "block";
+    };
+
+    repInfoIds.forEach(id => document.getElementById(id).addEventListener('input', () => {
+        const info = {};
+        repInfoIds.forEach(i => info[i] = document.getElementById(i).value);
+        try { localStorage.setItem('vti_report_info', JSON.stringify(info)); } catch (e) {}
+    }));
+
+    document.getElementById('repClose').onclick = () => document.getElementById('report').style.display = "none";
+    document.getElementById('repPrint').onclick = () => window.print();
+    document.getElementById('repCsv').onclick = function() {
+        const get = id => document.getElementById(id);
+        const top = [
+            ["Forest Name", get('repForest').value, "Code", get('repCode').textContent],
+            ["Hammer", get('repHammer').dataset.csv, "ChDate", get('repDate').dataset.csv],
+            ["Checked By", get('repBy1').value, get('repBy2').value, get('repBy3').value],
+            ["FYear", get('repFy').dataset.csv],
+            []
+        ];
+        const csv = top.concat([["Spp", "Plot", "Chhapan", "TN", "GPS", "Girth", "Ht", "Cls", "Type", "Re", "Vn", "Fw"]], repData.map(r => r.map((x, i) => i ? x : x === "जम्मा" ? "Total" : x === "दाउरा चट्टा" ? "Fw Chatta" : x))).map(r => r.map(csvEscape).join(",")).join("\r\n");
+        const url = URL.createObjectURL(new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8;" }));
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = "Report_" + (get('repCode').textContent.replace(/[^a-z0-9]/gi, '') || "forest") + ".csv";
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+    };
+
+</script>
+<script>
+// Home-screen / tab icon drawn from the logo in the title
+(function(){
+    try {
+        var el = document.querySelector("h2 svg"); if (!el) return;
+        var xml = new XMLSerializer().serializeToString(el).replace("<svg ", '<svg width="256" height="256" ');
+        var img = new Image();
+        img.onload = function(){
+            try {
+                var cv = document.createElement("canvas"); cv.width = cv.height = 192;
+                var x = cv.getContext("2d"); x.fillStyle = "#ffffff"; x.fillRect(0, 0, 192, 192);
+                x.drawImage(img, 16, 16, 160, 160);
+                var ic = cv.toDataURL("image/png");
+                ["icon", "apple-touch-icon"].forEach(function(r){ var l = document.createElement("link"); l.rel = r; l.href = ic; document.head.appendChild(l); });
+            } catch (e) {}
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+    } catch (e) {}
+})();
+</script>
+<script>
+// Offline: shared service worker (sw.js) keeps this form available without internet
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(function (e) { console.error('SW failed', e); });
+}
+if (navigator.storage && navigator.storage.persist) { navigator.storage.persist().catch(function () {}); }
+</script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+Code	Species		Nepali
+280	Fir		फर
+280	Talispatra	तालीसपत्र
+280	ThingreSalla	ठिङग्रे सल्ला
+281	Khair		खयर
+282	Karma		कर्मा
+283	RatoSiris	रातो सिरिस
+283	SetoSiris	सेतो सिरिस
+283	Siris		सिरिस
+284	Utish		उत्तिस
+285	Banjhi		बाँझी/धौटी
+286	Simal		सिमल
+287	Tooni		टुनी
+288	nSissoo		प्राकृतिक सिसौ
+288	Sissoo		वृक्षारोपण सिसौ
+289	Jamun		जामुन
+290	Bhudkul		भुडकुल
+291	Botdhairo	बोटधगेरो
+292	Chanp		चाँप
+293	KhoteSalla	खोटे सल्ला
+294	GobreSalla	गोब्रे सल्ला
+295	Khashru		खस्रु
+296	Chilaune	चिलाउने/निन्यु
+297	Sal		साल
+298	Asna		अस्ना
+299	Gutel		गुटेल
+300	Hemlok		हेमलक
+301	Other (TC)	अन्य (तको)
+302	Amba		अम्बा
+302	Anap		आँप
+302	Babul		बबुर/बबुल
+302	Bakaino		बकाईनो
+302	Bar		बर
+302	Barro		बर्रो
+302	Bel		बेल
+302	Bhalayo		भलायो
+302	Bijaysal	विजयसाल
+302	Birendraphul	बिरेन्द्र फुल
+302	Bori		बोरी
+302	Cacia		क्यासिया सियामिया
+302	Dabdabe		दबदबे
+302	Gajar		गजर
+302	Goldmohar	गोल्डमोहर
+302	Haluwabed	हलुवाबेद
+302	Harro		हर्रो
+302	Imili		ईमिली
+302	Ipil		ईपिलईपिल
+302	Jingad		जिङगड
+302	Kadam		कदम
+302	Kadauli		कडौली
+302	Kagiyo		काँगियो
+302	Kajrauta	कजरौटा
+302	Kapok		कपोक
+302	Kareli		करेली
+302	Katahar		कटहर
+302	Katoj		कटोज
+302	Kharuka		खरुका
+302	Khirro		खिर्रो
+302	Kumbi		कुम्बी
+302	Kusum		कुसुम
+302	Kyamun		क्यामुन
+302	Laharepipal	लहरे पिपल
+302	Lichi		लिची
+302	Masala		मसला
+302	Mauwa		मौवा (त)
+302	Neem		नीम
+302	Other (TB)	अन्य (तचौ)
+302	Panjan		पाजन
+302	Payar		प्यार
+302	Phaldu		फल्दु
+302	Phared		फरेद
+302	Phorsa		फोर्सा
+302	Pipal		पिपल
+302	Poplar		पोपलार
+302	Rajbriksha	राजबृक्ष
+302	Ritha		रिठा
+302	Safeda		सफेदा
+302	Sami		समी
+302	Sandan 		साँदन
+302	Satisal		सतिसाल
+302	Sigane		सिगाने
+302	Sindure		सिन्दुरे
+302	Sitalchini	सितलचिनी
+302	Sunkaulo	सुनकाउलो
+302	Tanki		टाँकी
+302	Tatari		टाँटरी
+302	Teak		सागवान
+302	Tendu		तेजु
+302	Tikul		टिकुल
+302	Tilka		तिल्का
+302	Timilo		तिमिलो
+302	Tite		तिते
+303	Deodar		देवदार
+303	Other (HC)	अन्य (पको)
+303	PateSallo	पाटे सल्ला
+303	Spruce		स्प्रुस
+304	Chiuri		चिउरी
+304	Dar		दार
+304	Gamhari		गम्हारी
+304	Githi		गिठी
+304	Kabhro		काभ्रो
+304	Kafal		काफल
+304	Katus		कटुस
+304	Khanayo		खनायो
+304	Khanyu		खन्यु
+304	Koiralo		कोईरालो
+304	Kutmiro		कुटमिरो
+304	Lakuri		लाँकुरी
+304	Lapsi		लप्सी
+304	Mahuwa		महुवा (प)
+304	Malagedi	मालागेडी
+304	Mel		मेल
+304	Molato		मोलाटो
+304	Okhar 		ओखर
+304	Other (HB)	अन्य (पचौ)
+304	Paiyu		पैयु
+304	Raich		रईच
+304	Saur		सौर
+304	Shrikhanda	श्रीखण्ड/स्वेत चन्दन 
+701	Fw		दाउरा
+702	FwM		साल अन्य मिश्रित दाउरा
+703	FwO		अन्य दाउरा
+704	FwSal		साल दाउरा
+705	FwSisTeak	सिसौ-टिक दाउरा
+706	FwSis		सिसौ दाउरा
+707	FwTeak		टिक दाउरा
+801	bDalchini	दालचिनी बोक्रा
+802	bKaulo		काउलो बोक्रा
+803	fKalikath	कालिकाठ फल
+804	fMalagedi	मालागेडी फल
+805	fRitha		रिठ फल
+806	fTigedi		तिगेडी फल
+807	fTimur		टिमुर फल
+808	lTejpat		तेजपात
+809	rKhair		खयर जरा
+810	vGurjo		गुर्जो लहरा
+811	hChiraito	चिराईतो
+812	bChutro		चुत्रो बोक्रा
